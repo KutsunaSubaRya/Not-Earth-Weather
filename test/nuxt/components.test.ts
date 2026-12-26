@@ -75,4 +75,13 @@ describe('DataFooter', () => {
     await footer.setProps({ isLoading: false })
     expect(footer.text()).toContain('內建資料')
   })
+
+  it('顯示作者與授權連結', async () => {
+    const footer = await mountSuspended(DataFooter, { props: { weather: null, isLoading: false } })
+    expect(footer.text()).toMatch(/© 2026\s+SubaRya\s+·\s+MIT License/)
+    expect(footer.findAll('a').map(link => link.attributes('href'))).toEqual([
+      'https://github.com/KutsunaSubaRya',
+      'https://github.com/KutsunaSubaRya/Not-Earth-Weather/blob/main/LICENSE'
+    ])
+  })
 })

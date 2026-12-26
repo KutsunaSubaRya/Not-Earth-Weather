@@ -56,7 +56,7 @@ The container is named `alien-weather-container`. Run `docker logs alien-weather
 
 ## Local development
 
-Requires Node.js 24.11+, pnpm, curl and jq.
+Requires `Node.js 24.11+`, `pnpm`, `curl` and `jq`.
 
 ```bash
 pnpm install

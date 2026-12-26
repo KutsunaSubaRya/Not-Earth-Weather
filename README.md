@@ -54,7 +54,7 @@
 
 ## 本機開發
 
-需要 Node.js 24.11+、pnpm、curl 與 jq。
+需要 `Node.js 24.11+`、`pnpm`、`curl` 與 `jq`。
 
 ```bash
 pnpm install
@@ -72,7 +72,7 @@ pnpm typecheck
 | 溫度、重力、自轉 | [Solar System OpenData](https://api.le-systeme-solaire.net/) |
 | 每日天氣與高低溫 | 以平均溫度推算的模擬結果 |
 
-- 容器內的排程（`docker/crontab`）每天 UTC+8 6:00 執行 `scripts/fetch-weather.sh`，將結果存成 `weather-data` volume 裡的 `<日期>.json`，每天一份。
+- 容器內的排程（`docker/crontab`）每天 `UTC+8 6:00 執行` `scripts/fetch-weather.sh`，將結果存成 `weather-data` volume 裡的 `<日期>.json`，每天一份。
 - 7:00 到 9:00 會再各執行一次，只補抓失敗的來源；已更新的來源會略過，不會重複使用 Token。
 - 容器啟動時也會檢查一次，只有資料過期時才抓取。
 - 網站只讀取最新一份檔案，訪客不會觸發外部 API。某個來源抓取失敗時，沿用前一份檔案中的資料。

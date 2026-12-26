@@ -1,0 +1,14 @@
+.git
+.github
+.nuxt
+.output
+.data
+.env
+.env.*
+dist
+node_modules
+*.md
+coverage
+docs
+test
+vitest.config.ts

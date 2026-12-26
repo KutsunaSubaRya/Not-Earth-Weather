@@ -1,0 +1,17 @@
+name: alien-weather
+
+services:
+  web:
+    image: wugu/alien-weather:latest
+    build: .
+    container_name: alien-weather-container
+    init: true
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - '${APP_PORT:-3003}:3000'
+    volumes:
+      - weather-data:/app/.data/weather
+
+volumes:
+  weather-data:

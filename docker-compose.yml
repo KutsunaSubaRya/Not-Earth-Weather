@@ -2,7 +2,7 @@ name: alien-weather
 
 services:
   web:
-    image: wugu/alien-weather:latest
+    image: weather/alien-weather:latest
     build: .
     container_name: alien-weather-container
     init: true

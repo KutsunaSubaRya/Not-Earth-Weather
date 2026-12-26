@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 env:
-  IMAGE_NAME: wugu/alien-weather:latest
+  IMAGE_NAME: weather/alien-weather:latest
 
 jobs:
   test:

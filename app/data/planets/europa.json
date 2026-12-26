@@ -1,0 +1,22 @@
+{
+  "id": "europa",
+  "apiId": "europe",
+  "name": "歐羅巴",
+  "landmark": "康納馬拉混沌地形",
+  "physics": { "avgTemp": 102, "gravity": 1.31, "sideralRotation": 85.228 },
+  "dayOffset": 23,
+  "nightOffset": -30,
+  "volatility": 4,
+  "atmosphere": [{ "name": "氧", "percent": 100 }],
+  "atmosphereNote": "極稀薄，由冰面受輻射分解產生",
+  "badges": ["❄️ 極寒", "🌊 冰下海洋"],
+  "chanceLabel": "羽流",
+  "conditions": [
+    { "label": "冰原晴朗", "icon": "i-lucide-snowflake", "weight": 6 },
+    { "label": "疑似水氣羽流", "icon": "i-lucide-droplets", "weight": 2, "chanceRange": [10, 40] },
+    { "label": "木星輻射風暴", "icon": "i-lucide-radiation", "weight": 3, "chanceRange": [60, 95] }
+  ],
+  "summary": "冰殼下可能藏著水量超過地球所有海洋的鹹水海。",
+  "warning": { "title": "致命輻射", "text": "暴露約一天即達致死劑量，來源是木星磁層。" },
+  "theme": { "sky": ["#0a1526", "#294a68", "#86a9bd"], "glow": "#dff3ff", "particle": "snow" }
+}

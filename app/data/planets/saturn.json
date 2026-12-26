@@ -1,0 +1,31 @@
+{
+  "id": "saturn",
+  "apiId": "saturne",
+  "name": "土星",
+  "landmark": "北極六角風暴",
+  "physics": { "avgTemp": 134, "gravity": 10.44, "sideralRotation": 10.656 },
+  "dayOffset": 4,
+  "nightOffset": -6,
+  "volatility": 3,
+  "atmosphere": [
+    { "name": "氫", "percent": 96.3 },
+    { "name": "氦", "percent": 3.3 },
+    { "name": "其他", "percent": 0.4 }
+  ],
+  "atmosphereNote": "1 大氣壓高度",
+  "badges": ["🪐 行星環", "💨 極速強風"],
+  "chanceLabel": "風暴",
+  "conditions": [
+    { "label": "琥珀濃霧", "icon": "i-lucide-haze", "weight": 5, "chanceRange": [20, 45] },
+    { "label": "六角風暴", "icon": "i-lucide-hexagon", "weight": 3, "chanceRange": [70, 100] },
+    { "label": "赤道噴流", "icon": "i-lucide-wind", "weight": 3, "chanceRange": [60, 90] }
+  ],
+  "summary": "赤道噴流風速可達每小時 1,800 公里，環系在雲頂投下陰影。",
+  "warning": { "title": "極端強風", "text": "沒有可降落的表面，氨冰霧遮蔽能見度。" },
+  "theme": {
+    "sky": ["#2a1c0a", "#79582a", "#cfa65e"],
+    "glow": "#ffe2a3",
+    "particle": "haze",
+    "hasRing": true
+  }
+}

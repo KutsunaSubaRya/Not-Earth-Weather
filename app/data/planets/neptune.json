@@ -1,0 +1,26 @@
+{
+  "id": "neptune",
+  "apiId": "neptune",
+  "name": "海王星",
+  "landmark": "大暗斑",
+  "physics": { "avgTemp": 55, "gravity": 11.15, "sideralRotation": 16.11 },
+  "dayOffset": 3,
+  "nightOffset": -6,
+  "volatility": 3,
+  "atmosphere": [
+    { "name": "氫", "percent": 80 },
+    { "name": "氦", "percent": 19 },
+    { "name": "甲烷", "percent": 1 }
+  ],
+  "atmosphereNote": "1 大氣壓高度",
+  "badges": ["❄️ 極寒", "💨 超音速風"],
+  "chanceLabel": "風暴",
+  "conditions": [
+    { "label": "超音速強風", "icon": "i-lucide-wind", "weight": 5, "chanceRange": [75, 100] },
+    { "label": "甲烷冰雲", "icon": "i-lucide-cloud-snow", "weight": 3, "chanceRange": [30, 60] },
+    { "label": "暗斑風暴", "icon": "i-lucide-tornado", "weight": 2, "chanceRange": [60, 95] }
+  ],
+  "summary": "太陽系最強的風在此吹拂，時速可達 2,000 公里。",
+  "warning": { "title": "超音速風", "text": "陣風超過當地音速，任何氣球探測器都難以承受。" },
+  "theme": { "sky": ["#060f33", "#1b3f94", "#4f86d8"], "glow": "#9cc6ff", "particle": "storm" }
+}

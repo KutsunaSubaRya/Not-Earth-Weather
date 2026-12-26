@@ -1,0 +1,27 @@
+{
+  "id": "mercury",
+  "apiId": "mercure",
+  "name": "水星",
+  "landmark": "卡洛里盆地",
+  "physics": { "avgTemp": 440, "gravity": 3.7, "sideralRotation": 1407.6 },
+  "dayOffset": 260,
+  "nightOffset": -345,
+  "volatility": 6,
+  "atmosphere": [
+    { "name": "氧", "percent": 42 },
+    { "name": "鈉", "percent": 29 },
+    { "name": "氫", "percent": 22 },
+    { "name": "其他", "percent": 7 }
+  ],
+  "atmosphereNote": "極稀薄的外逸層",
+  "badges": ["🔥 極熱", "🌡️ 劇烈溫差"],
+  "chanceLabel": "太陽風",
+  "conditions": [
+    { "label": "無雲曝曬", "icon": "i-lucide-sun", "weight": 7 },
+    { "label": "太陽風侵襲", "icon": "i-lucide-wind", "weight": 3, "chanceRange": [30, 80] },
+    { "label": "微隕石撞擊", "icon": "i-lucide-sparkles", "weight": 1, "chanceRange": [10, 40] }
+  ],
+  "summary": "幾乎沒有大氣保溫，日照面足以熔鉛，入夜後驟降超過 600 度。",
+  "warning": { "title": "真空曝曬", "text": "日照面灼傷、陰影面凍傷，兩者只隔一步。" },
+  "theme": { "sky": ["#16141a", "#3b3433", "#7d6654"], "glow": "#d9b38c", "particle": "stars" }
+}

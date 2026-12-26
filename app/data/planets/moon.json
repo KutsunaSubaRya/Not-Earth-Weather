@@ -1,0 +1,26 @@
+{
+  "id": "moon",
+  "apiId": "lune",
+  "name": "月球",
+  "landmark": "寧靜海",
+  "physics": { "avgTemp": 253, "gravity": 1.62, "sideralRotation": 655.72 },
+  "dayOffset": 140,
+  "nightOffset": -110,
+  "volatility": 4,
+  "atmosphere": [
+    { "name": "氦", "percent": 35 },
+    { "name": "氖", "percent": 35 },
+    { "name": "氬與其他", "percent": 30 }
+  ],
+  "atmosphereNote": "近乎真空，比例為估計值",
+  "badges": ["🌡️ 劇烈溫差", "👣 人類到訪"],
+  "chanceLabel": "微隕石",
+  "conditions": [
+    { "label": "真空晴朗", "icon": "i-lucide-moon-star", "weight": 7 },
+    { "label": "月塵飄浮", "icon": "i-lucide-sparkles", "weight": 3, "chanceRange": [10, 35] },
+    { "label": "太陽風吹拂", "icon": "i-lucide-wind", "weight": 2, "chanceRange": [30, 70] }
+  ],
+  "summary": "沒有空氣也沒有風聲，天空在白天依然漆黑。",
+  "warning": { "title": "真空環境", "text": "月塵帶靜電且銳利，會磨損太空衣與密封件。" },
+  "theme": { "sky": ["#0a0c14", "#222735", "#525b6e"], "glow": "#d5def0", "particle": "stars" }
+}

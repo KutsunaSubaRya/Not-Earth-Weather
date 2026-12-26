@@ -1,0 +1,32 @@
+{
+  "id": "pluto",
+  "apiId": "pluton",
+  "name": "冥王星",
+  "landmark": "斯普特尼克平原",
+  "physics": { "avgTemp": 44, "gravity": 0.62, "sideralRotation": -153.29 },
+  "dayOffset": 6,
+  "nightOffset": -8,
+  "volatility": 2,
+  "atmosphere": [
+    { "name": "氮", "percent": 99 },
+    { "name": "甲烷", "percent": 0.5 },
+    { "name": "一氧化碳", "percent": 0.5 }
+  ],
+  "atmosphereNote": "約十萬分之一大氣壓",
+  "badges": ["❄️ 極寒", "💜 氮冰原"],
+  "chanceLabel": "氮霜",
+  "conditions": [
+    { "label": "薄霧", "icon": "i-lucide-cloud-fog", "weight": 6, "chanceRange": [10, 30] },
+    {
+      "label": "氮霜飄降",
+      "icon": "i-lucide-snowflake",
+      "weight": 3,
+      "chanceRange": [40, 80],
+      "tempShift": -1
+    },
+    { "label": "寒夜晴空", "icon": "i-lucide-moon-star", "weight": 2 }
+  ],
+  "summary": "氮冰原緩慢對流，藍色薄霧層層疊起，高度超過 200 公里。",
+  "warning": { "title": "極寒稀薄", "text": "陽光強度約為地球的千分之一，正午如同黃昏。" },
+  "theme": { "sky": ["#0d0820", "#33265f", "#7a6ea8"], "glow": "#cfc0ff", "particle": "snow" }
+}

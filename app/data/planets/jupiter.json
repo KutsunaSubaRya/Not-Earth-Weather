@@ -1,0 +1,27 @@
+{
+  "id": "jupiter",
+  "apiId": "jupiter",
+  "name": "木星",
+  "landmark": "大紅斑",
+  "physics": { "avgTemp": 165, "gravity": 24.79, "sideralRotation": 9.925 },
+  "dayOffset": 5,
+  "nightOffset": -6,
+  "volatility": 3,
+  "atmosphere": [{ "name": "氫", "percent": 89.8 }, { "name": "氦", "percent": 10.2 }],
+  "atmosphereNote": "1 大氣壓高度",
+  "badges": ["🌀 超級風暴", "❄️ 極寒"],
+  "chanceLabel": "風暴",
+  "conditions": [
+    { "label": "大紅斑風暴", "icon": "i-lucide-tornado", "weight": 5, "chanceRange": [80, 100] },
+    { "label": "氨冰雲帶", "icon": "i-lucide-cloudy", "weight": 3, "chanceRange": [40, 65] },
+    {
+      "label": "超級閃電",
+      "icon": "i-lucide-cloud-lightning",
+      "weight": 3,
+      "chanceRange": [60, 95]
+    }
+  ],
+  "summary": "大紅斑邊緣風速超過每小時 400 公里，已被持續觀測超過 150 年。",
+  "warning": { "title": "強烈輻射", "text": "沒有固體表面，越往下墜，壓力與溫度越高。" },
+  "theme": { "sky": ["#22130f", "#69422f", "#b98a63"], "glow": "#f2c79c", "particle": "storm" }
+}

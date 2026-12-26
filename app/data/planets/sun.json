@@ -1,0 +1,39 @@
+{
+  "id": "sun",
+  "apiId": "soleil",
+  "name": "太陽",
+  "landmark": "光球層",
+  "physics": { "avgTemp": 5778, "gravity": 274, "sideralRotation": 609.12 },
+  "dayOffset": 48,
+  "nightOffset": -52,
+  "volatility": 22,
+  "atmosphere": [
+    { "name": "氫", "percent": 73.5 },
+    { "name": "氦", "percent": 24.9 },
+    { "name": "其他", "percent": 1.6 }
+  ],
+  "atmosphereNote": "質量占比，光球層",
+  "badges": ["🔥 極熱", "☀️ 恆星"],
+  "chanceLabel": "閃焰",
+  "conditions": [
+    { "label": "光球層烈焰", "icon": "i-lucide-sun", "weight": 6 },
+    { "label": "米粒組織翻騰", "icon": "i-lucide-flame", "weight": 3 },
+    {
+      "label": "太陽閃焰",
+      "icon": "i-lucide-zap",
+      "weight": 2,
+      "chanceRange": [30, 70],
+      "tempShift": 15
+    },
+    {
+      "label": "日冕物質拋射",
+      "icon": "i-lucide-orbit",
+      "weight": 2,
+      "chanceRange": [40, 80],
+      "tempShift": 10
+    }
+  ],
+  "summary": "光球層持續對流翻騰，表面沒有晝夜之分，也沒有可以站立的地面。",
+  "warning": { "title": "無法生存", "text": "輻射與高溫會在瞬間汽化任何已知材料。" },
+  "theme": { "sky": ["#5c1206", "#b5380c", "#f08a24"], "glow": "#ffb347", "particle": "embers" }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "venus",
+  "apiId": "venus",
+  "name": "金星",
+  "landmark": "馬克士威山脈",
+  "physics": { "avgTemp": 737, "gravity": 8.87, "sideralRotation": -5832.5 },
+  "dayOffset": 2,
+  "nightOffset": -2,
+  "volatility": 1.2,
+  "atmosphere": [{ "name": "二氧化碳", "percent": 96.5 }, { "name": "氮", "percent": 3.5 }],
+  "atmosphereNote": "地表氣壓約 92 大氣壓",
+  "badges": ["🔥 極熱", "☁️ 失控溫室"],
+  "chanceLabel": "硫酸雨",
+  "conditions": [
+    { "label": "硫酸濃雲", "icon": "i-lucide-cloudy", "weight": 5, "chanceRange": [20, 45] },
+    { "label": "硫酸雨", "icon": "i-lucide-cloud-rain", "weight": 4, "chanceRange": [60, 95] },
+    {
+      "label": "雲層閃電",
+      "icon": "i-lucide-cloud-lightning",
+      "weight": 2,
+      "chanceRange": [40, 70]
+    }
+  ],
+  "summary": "溫室效應讓日夜溫差僅數度。硫酸雨在落地前就會蒸發。",
+  "warning": { "title": "高壓高溫", "text": "地表壓力相當於海面下 900 公尺，並伴隨腐蝕性雲層。" },
+  "theme": { "sky": ["#4a2508", "#a3641a", "#dba648"], "glow": "#ffd98a", "particle": "acid" }
+}

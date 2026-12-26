@@ -1,0 +1,26 @@
+{
+  "id": "uranus",
+  "apiId": "uranus",
+  "name": "天王星",
+  "landmark": "南極冠亮區",
+  "physics": { "avgTemp": 76, "gravity": 8.87, "sideralRotation": -17.24 },
+  "dayOffset": 2,
+  "nightOffset": -5,
+  "volatility": 2,
+  "atmosphere": [
+    { "name": "氫", "percent": 82.5 },
+    { "name": "氦", "percent": 15.2 },
+    { "name": "甲烷", "percent": 2.3 }
+  ],
+  "atmosphereNote": "1 大氣壓高度",
+  "badges": ["❄️ 極寒", "↔️ 側躺自轉"],
+  "chanceLabel": "鑽石雨",
+  "conditions": [
+    { "label": "甲烷薄霧", "icon": "i-lucide-haze", "weight": 6, "chanceRange": [10, 30] },
+    { "label": "深層鑽石雨", "icon": "i-lucide-gem", "weight": 2, "chanceRange": [30, 70] },
+    { "label": "逆行強風", "icon": "i-lucide-wind", "weight": 3, "chanceRange": [50, 85] }
+  ],
+  "summary": "自轉軸傾斜 98 度，兩極各有長達 42 年的白晝與黑夜。",
+  "warning": { "title": "臭蛋氣味", "text": "雲頂含硫化氫，不過低溫與缺氧會更早致命。" },
+  "theme": { "sky": ["#07262e", "#1f6673", "#7fc4c9"], "glow": "#c9fbfa", "particle": "diamonds" }
+}

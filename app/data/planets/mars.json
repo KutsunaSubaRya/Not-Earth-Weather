@@ -1,0 +1,39 @@
+{
+  "id": "mars",
+  "apiId": "mars",
+  "name": "火星",
+  "landmark": "蓋爾撞擊坑",
+  "physics": { "avgTemp": 210, "gravity": 3.71, "sideralRotation": 24.6229 },
+  "dayOffset": 52,
+  "nightOffset": -27,
+  "volatility": 7,
+  "atmosphere": [
+    { "name": "二氧化碳", "percent": 95 },
+    { "name": "氮", "percent": 2.8 },
+    { "name": "氬與其他", "percent": 2.2 }
+  ],
+  "atmosphereNote": "氣壓不到地球的 1%",
+  "badges": ["❄️ 嚴寒", "🌪️ 沙塵暴"],
+  "chanceLabel": "沙塵",
+  "conditions": [
+    { "label": "薄塵晴天", "icon": "i-lucide-sun-dim", "weight": 5, "chanceRange": [10, 25] },
+    { "label": "塵捲風", "icon": "i-lucide-tornado", "weight": 3, "chanceRange": [40, 70] },
+    {
+      "label": "沙塵暴",
+      "icon": "i-lucide-wind",
+      "weight": 2,
+      "chanceRange": [70, 95],
+      "tempShift": -8
+    },
+    {
+      "label": "清晨水冰霜",
+      "icon": "i-lucide-snowflake",
+      "weight": 1,
+      "chanceRange": [20, 50],
+      "tempShift": -5
+    }
+  ],
+  "summary": "稀薄大氣留不住熱量，日夜溫差可達 80 度。日落是藍色的。",
+  "warning": { "title": "低壓缺氧", "text": "需加壓太空衣。沙塵會遮蔽太陽能板。" },
+  "theme": { "sky": ["#2e0f0a", "#7d3219", "#c4713f"], "glow": "#f0a06a", "particle": "dust" }
+}

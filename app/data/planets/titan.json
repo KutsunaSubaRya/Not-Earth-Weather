@@ -1,0 +1,37 @@
+{
+  "id": "titan",
+  "apiId": "titan",
+  "name": "泰坦星",
+  "landmark": "克拉肯海",
+  "physics": { "avgTemp": 94, "gravity": 1.35, "sideralRotation": 382.68 },
+  "dayOffset": 1,
+  "nightOffset": -2,
+  "volatility": 1,
+  "atmosphere": [
+    { "name": "氮", "percent": 94.2 },
+    { "name": "甲烷", "percent": 5.6 },
+    { "name": "其他", "percent": 0.2 }
+  ],
+  "atmosphereNote": "地表約 1.5 大氣壓",
+  "badges": ["❄️ 極寒", "🛢️ 甲烷湖泊"],
+  "chanceLabel": "甲烷雨",
+  "conditions": [
+    { "label": "有機濃霧", "icon": "i-lucide-cloud-fog", "weight": 6, "chanceRange": [10, 30] },
+    {
+      "label": "甲烷細雨",
+      "icon": "i-lucide-cloud-drizzle",
+      "weight": 3,
+      "chanceRange": [45, 80]
+    },
+    {
+      "label": "甲烷暴雨",
+      "icon": "i-lucide-cloud-rain-wind",
+      "weight": 1,
+      "chanceRange": [80, 100],
+      "tempShift": -1
+    }
+  ],
+  "summary": "除了地球，唯一在地表擁有穩定液體的星球，只是那些湖是液態甲烷。",
+  "warning": { "title": "極寒無氧", "text": "氣壓適中，不需加壓衣，但需要保溫與供氧。" },
+  "theme": { "sky": ["#2b1703", "#82500f", "#cd8f31"], "glow": "#ffc566", "particle": "haze" }
+}

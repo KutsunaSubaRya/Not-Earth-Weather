@@ -83,6 +83,13 @@ jobs:
           name: frontend-docker-image
           path: tmp
 
+      - name: Check Cloudflare Access
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+        run: ./scripts/check-cloudflare-access.sh
+
       - name: Setup SSH
         run: |
           mkdir -p ~/.ssh

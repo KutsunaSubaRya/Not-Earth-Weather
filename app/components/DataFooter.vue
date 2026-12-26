@@ -1,0 +1,31 @@
+<script setup lang="ts">
+import type { DailySnapshot, DailyWeather } from '#shared/types/weather'
+
+const updateTimeFormatter = new Intl.DateTimeFormat('zh-TW', {
+  timeZone: 'Asia/Taipei',
+  month: 'numeric',
+  day: 'numeric',
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23'
+})
+
+const props = defineProps<{ weather: DailyWeather | null, isLoading: boolean }>()
+
+const describeSource = (sourceName: string, snapshot?: DailySnapshot<unknown> | null): string => {
+  if (snapshot) return `${sourceName}（${updateTimeFormatter.format(snapshot.updatedAt)} 更新）`
+  return props.isLoading ? '讀取中' : '內建資料'
+}
+
+const solarSource = computed(() => describeSource('NASA DONKI', props.weather?.solar))
+const bodiesSource = computed(() => describeSource('Solar System OpenData', props.weather?.bodies))
+</script>
+
+<template>
+  <footer class="mt-6 space-y-1 text-center text-xs text-balance text-white/80">
+    <p>每天早上 6:00（UTC+8）自動抓取一次 API，所有訪客共用同一份資料</p>
+    <p>太陽活動：{{ solarSource }}</p>
+    <p>物理數據：{{ bodiesSource }}</p>
+    <p>氣溫與 15 日預報由平均溫度推算，日期以地球日計，僅供趣味參考</p>
+  </footer>
+</template>

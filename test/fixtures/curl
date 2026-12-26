@@ -1,0 +1,16 @@
+#!/bin/sh
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    --output) output="$2"; shift ;;
+    http*) url="$1" ;;
+  esac
+  shift
+done
+
+echo "$url $(cat)" >> "$CURL_LOG"
+case "$url" in
+  *"${CURL_FAILURE:-none}"*) exit 22 ;;
+  */bodies*) echo '{"bodies":[{"id":"mars","avgTemp":210,"gravity":3.71,"sideralRotation":24.6,"extra":1}]}' > "$output" ;;
+  */FLR*) printf '' > "$output" ;;
+  */CME*) echo '[{"cmeAnalyses":[{"isMostAccurate":true,"speed":500,"extra":1}]},{"cmeAnalyses":null}]' > "$output" ;;
+esac

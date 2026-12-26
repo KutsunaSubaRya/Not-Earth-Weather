@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <clipPath id="disc"><circle cx="200" cy="200" r="192"/></clipPath>
+    <radialGradient id="surface" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff0b0"/>
+      <stop offset="0.5" stop-color="#ffb930"/>
+      <stop offset="0.85" stop-color="#f57a12"/>
+      <stop offset="1" stop-color="#c93a06"/>
+    </radialGradient>
+    <filter id="plasma" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.012" numOctaves="5" seed="4"/>
+      <feColorMatrix values="0 0 0 0 0.851  0 0 0 0 0.29  0 0 0 0 0.02  6 0 0 0 -3"/>
+    </filter>
+    <filter id="granules" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045 0.045" numOctaves="5" seed="9"/>
+      <feColorMatrix values="0 0 0 0 1.0  0 0 0 0 0.953  0 0 0 0 0.722  5 0 0 0 -2.6"/>
+    </filter>
+    <filter id="spots" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02 0.02" numOctaves="5" seed="21"/>
+      <feColorMatrix values="0 0 0 0 0.561  0 0 0 0 0.145  0 0 0 0 0.0  9 0 0 0 -6.2"/>
+    </filter>
+  </defs>
+  <g clip-path="url(#disc)">
+    <rect width="400" height="400" fill="url(#surface)"/>
+    <rect width="400" height="400" filter="url(#plasma)" opacity="0.75"/>
+    <rect width="400" height="400" filter="url(#granules)" opacity="0.5"/>
+    <rect width="400" height="400" filter="url(#spots)" opacity="0.8"/>
+  </g>
+</svg>

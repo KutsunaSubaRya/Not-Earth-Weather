@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <clipPath id="disc"><circle cx="200" cy="200" r="192"/></clipPath>
+    <filter id="wind" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="soft"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.006 0.02" numOctaves="4" seed="14" result="noise"/>
+      <feDisplacementMap in="soft" in2="noise" scale="34" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="streaks" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.006 0.05" numOctaves="5" seed="23"/>
+      <feColorMatrix values="0 0 0 0 0.749  0 0 0 0 0.878  0 0 0 0 1.0  7 0 0 0 -4.2"/>
+    </filter>
+    <filter id="deep" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.005 0.026" numOctaves="5" seed="6"/>
+      <feColorMatrix values="0 0 0 0 0.09  0 0 0 0 0.227  0 0 0 0 0.58  5 0 0 0 -2.7"/>
+    </filter>
+    <radialGradient id="shade" cx="0.32" cy="0.28" r="0.82">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.1"/>
+      <stop offset="0.3" stop-color="#000" stop-opacity="0"/>
+      <stop offset="0.62" stop-color="#000" stop-opacity="0.42"/>
+      <stop offset="0.85" stop-color="#000" stop-opacity="0.86"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.97"/>
+    </radialGradient>
+  </defs>
+  <g clip-path="url(#disc)">
+    <g transform="rotate(-14 200 200)">
+    <g filter="url(#wind)">
+      <rect x="-60" y="-40" width="520" height="78" fill="#2f5fc4"/>
+      <rect x="-60" y="36" width="520" height="78" fill="#4579da"/>
+      <rect x="-60" y="112" width="520" height="53" fill="#5a90e8"/>
+      <rect x="-60" y="162" width="520" height="78" fill="#3d70d2"/>
+      <rect x="-60" y="238" width="520" height="53" fill="#2c5abf"/>
+      <rect x="-60" y="288" width="520" height="78" fill="#4a80de"/>
+      <rect x="-60" y="364" width="520" height="78" fill="#3462c2"/>
+    </g>
+    <rect x="-60" y="-60" width="520" height="520" filter="url(#deep)" opacity="0.6"/>
+    <g filter="url(#wind)">
+      <ellipse cx="164" cy="240" rx="48" ry="23" fill="#17357f" opacity="0.85"/>
+      <path d="M122 268q44 18 92-2" fill="none" stroke="#eef7ff" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+    </g>
+    <rect x="-60" y="-60" width="520" height="520" filter="url(#streaks)" opacity="0.7"/>
+    </g>
+    <circle cx="200" cy="200" r="193" fill="url(#shade)"/>
+  </g>
+</svg>

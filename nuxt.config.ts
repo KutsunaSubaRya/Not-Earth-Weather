@@ -6,7 +6,7 @@ export default defineNuxtConfig({
       title: 'SolarWeather 太陽系天氣預報',
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
-        { name: 'description', content: '太陽、地球以外的行星、冥王星與主要衛星的天氣預報：每日更新的 NASA 太陽活動資料，加上以真實平均溫度推算的 15 日模擬預報。' },
+        { name: 'description', content: '太陽、地球以外的行星、矮行星、主要衛星與系外行星的天氣預報：每日更新的 NASA 資料，加上以真實平均溫度推算的 15 日模擬預報。' },
         { name: 'theme-color', content: '#07060f' }
       ],
       link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }]

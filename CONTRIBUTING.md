@@ -125,9 +125,9 @@ pnpm test test/unit/planets.test.ts
 
 ## 新增或修改星球
 
-1. 在 `app/data/planets/` 新增 `<id>.json`。欄位定義在 `app/types/planet.ts`，可參考 `mars.json`。
+1. 在 `app/data/planets/` 新增 `<id>.json`。欄位定義在 `app/types/planet.ts`，太陽系天體可參考 `mars.json`，系外行星可參考 `k2-18-b.json`。
 2. 在 `public/planets/` 新增同名的 `<id>.svg`。
-3. 在 `app/data/planetsFallback.ts` 匯入，並放到適當的順序。
+3. 在 `app/data/planetsFallback.ts` 匯入，並放到適當的順序。系外行星還要在 `scripts/fetch-weather.sh` 的 `EXOPLANET_NAMES` 加上名稱。
 4. 更新 `test/unit/planets.test.ts` 裡的星球數量。
 5. 更新 `README.md` 與 `README.en.md` 的簡介與星球圖鑑。
 
@@ -135,12 +135,14 @@ pnpm test test/unit/planets.test.ts
 
 | 欄位 | 規則 |
 | --- | --- |
-| `apiId` | Solar System OpenData 的代碼，多為法文，例如土星是 `saturne` |
-| `physics.avgTemp` | **克耳文（K）**，不是攝氏 |
+| `apiId` | 太陽系天體使用 Solar System OpenData 的代碼，多為法文，例如土星是 `saturne`；系外行星使用 NASA Exoplanet Archive 的 `pl_name`，例如 `55 Cnc e` |
+| `physics.avgTemp` | **克耳文（K）**，不是攝氏。系外行星使用平衡溫度 |
 | `physics.gravity` | m/s² |
-| `physics.sideralRotation` | 小時，逆行自轉為負值 |
+| `physics.sideralRotation` | 只用於太陽系天體。單位為小時，逆行自轉為負值 |
+| `physics.orbitalPeriod` | 只用於系外行星。單位為地球日 |
+| `physics.distance` | 只用於系外行星。單位為光年，網站依此欄位分組並標示距離 |
 | `dayOffset`、`nightOffset` | 高溫與低溫相對平均溫度的差距，前者必須較大 |
-| `atmosphere` | 各成分的百分比合計為 100 |
+| `atmosphere` | 各成分的百分比合計為 100；沒有大氣或成分未知時填 `[]`，並在 `atmosphereNote` 說明 |
 
 請在 PR 附上數據來源。SVG 必須是自己的作品，或授權允許在 MIT 專案中使用。
 

@@ -3,6 +3,7 @@ import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSy
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { planets } from '../../app/data/planetsFallback'
 import { getForecastDate } from '../../shared/utils/dailyWeather'
 
 let workDirectory: string
@@ -34,15 +35,17 @@ afterEach(() => {
 })
 
 describe('fetch-weather.sh', () => {
-  it('將三個來源精簡後存成當日檔案', () => {
+  it('將四個來源精簡後存成當日檔案', () => {
     expect(runScript().status).toBe(0)
     expect(readdirSync(dataDirectory)).toEqual([`${getForecastDate()}.json`])
     expect(readDailyFile()).toMatchObject({
       bodies: { data: [{ id: 'mars', avgTemp: 210, gravity: 3.71, sideralRotation: 24.6 }] },
+      exoplanets: { data: [{ pl_name: 'K2-18 b', pl_eqt: 284, pl_rade: 2.37, pl_bmasse: 8.92, pl_orbper: 32.9, sy_dist: 38 }] },
       flares: { data: [] },
       ejections: { data: [{ cmeAnalyses: [{ isMostAccurate: true, speed: 500 }] }, { cmeAnalyses: [] }] }
     })
     expect(readDailyFile().bodies.data[0]).not.toHaveProperty('extra')
+    expect(readDailyFile().exoplanets.data[0]).not.toHaveProperty('extra')
   })
 
   it('只將 Token 傳給 Solar System OpenData', () => {
@@ -52,10 +55,19 @@ describe('fetch-weather.sh', () => {
     expect(requestsWithToken[0]).toContain('le-systeme-solaire.net')
   })
 
+  it('一次請求取得網站收錄的所有系外行星', () => {
+    runScript()
+    const requests = readRequests().filter(request => request.includes('exoplanetarchive'))
+    const requestedNames = [...requests[0]!.matchAll(/%27([^%]+)%27/g)].map(([, name]) => name!.replaceAll('+', ' '))
+    const exoplanetNames = planets.filter(({ physics }) => physics.distance).map(({ apiId }) => apiId)
+    expect(requests).toHaveLength(1)
+    expect(requestedNames.sort()).toEqual(exoplanetNames.sort())
+  })
+
   it('當日重複執行不會再次請求', () => {
     runScript()
     expect(runScript().status).toBe(0)
-    expect(readRequests()).toHaveLength(3)
+    expect(readRequests()).toHaveLength(4)
   })
 
   it('失敗時沿用前一份資料，之後只重試失敗的來源', () => {
@@ -74,8 +86,8 @@ describe('fetch-weather.sh', () => {
     expect(readRequests()[0]).toContain('/bodies')
   })
 
-  it('缺少 Token 時仍更新太陽活動', () => {
+  it('缺少 Token 時仍更新 NASA 的資料', () => {
     expect(runScript({ NUXT_SOLAR_SYSTEM_TOKEN: '' }).status).toBe(1)
-    expect(Object.keys(readDailyFile())).toEqual(['flares', 'ejections'])
+    expect(Object.keys(readDailyFile())).toEqual(['exoplanets', 'flares', 'ejections'])
   })
 })

@@ -53,6 +53,21 @@ describe('DetailGrid', () => {
   })
 })
 
+describe('DetailGrid 系外行星與無大氣天體', () => {
+  it('系外行星顯示公轉週期', async () => {
+    const grid = await mountSuspended(DetailGrid, { props: { planet: createReport('55-cancri-e').planet } })
+    expect(grid.text()).toContain('公轉週期')
+    expect(grid.text()).toContain('17.7 小時')
+    expect(grid.text()).not.toContain('自轉')
+  })
+
+  it('沒有大氣成分時只顯示說明', async () => {
+    const grid = await mountSuspended(DetailGrid, { props: { planet: createReport('haumea').planet } })
+    expect(grid.text()).toContain('未偵測到大氣')
+    expect(grid.text()).not.toContain('%')
+  })
+})
+
 describe('PageDots', () => {
   it('標示目前星球並送出選擇事件', async () => {
     const reports = [createReport('sun'), createReport('mars')]
@@ -67,6 +82,7 @@ describe('DataFooter', () => {
   it('以台灣時間顯示更新時間', async () => {
     const footer = await mountSuspended(DataFooter, { props: { weather: createWeather(), isLoading: false } })
     expect(footer.text()).toMatch(/Solar System OpenData（12\/27\s06:00 更新）/)
+    expect(footer.text()).toMatch(/NASA Exoplanet Archive（12\/27\s06:00 更新）/)
   })
 
   it('區分讀取中與使用內建資料', async () => {

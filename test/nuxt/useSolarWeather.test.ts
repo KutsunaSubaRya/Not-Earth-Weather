@@ -2,7 +2,7 @@ import { registerEndpoint } from '@nuxt/test-utils/runtime'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createWeather } from '../fixtures/weather'
 
-const CACHE_KEY = 'solar-weather:v3'
+const CACHE_KEY = 'solar-weather:v4'
 const respondWeather = vi.fn()
 
 registerEndpoint('/api/weather', () => respondWeather())
@@ -49,6 +49,11 @@ describe('useSolarWeather', () => {
     expect(temperature).toBe(-73)
     expect(days).toHaveLength(15)
     expect(getReport('sun').label).toBe('太陽風暴')
+  })
+
+  it('以 API 數值覆蓋系外行星的備援值', async () => {
+    await useSolarWeather().loadWeather()
+    expect(getReport('k2-18-b').planet.physics).toEqual({ avgTemp: 290, gravity: 15, orbitalPeriod: 33, distance: 124 })
   })
 
   it('API 回傳 0 代表沒有資料，保留備援值', async () => {

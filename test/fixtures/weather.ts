@@ -11,5 +11,6 @@ export const solarStatus: SolarStatus = {
 
 export const createWeather = (updatedAt = UPDATE_TIME): DailyWeather => ({
   bodies: { updatedAt, data: [{ id: 'mars', avgTemp: 200, gravity: 3.5, sideralRotation: 24 }] },
+  exoplanets: { updatedAt, data: [{ id: 'K2-18 b', avgTemp: 290, gravity: 15, orbitalPeriod: 33, distance: 124 }] },
   solar: { updatedAt, data: solarStatus }
 })

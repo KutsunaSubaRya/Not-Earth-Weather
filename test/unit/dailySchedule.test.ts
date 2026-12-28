@@ -29,6 +29,7 @@ describe('每日 6:00（UTC+8）更新', () => {
   it('缺少任一來源時視為過期', () => {
     vi.setSystemTime(UPDATE_TIME)
     expect(isWeatherFresh({ ...createWeather(), bodies: null })).toBe(false)
+    expect(isWeatherFresh({ ...createWeather(), exoplanets: null })).toBe(false)
     expect(isWeatherFresh({ ...createWeather(), solar: null })).toBe(false)
   })
 })

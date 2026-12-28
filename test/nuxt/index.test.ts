@@ -56,7 +56,7 @@ describe('首頁', () => {
 
   it('左右方向鍵切換星球，忽略組合鍵', async () => {
     await pressKey('ArrowRight')
-    await expectSelected('木星')
+    await expectSelected('穀神星')
     await pressKey('ArrowLeft')
     await expectSelected('火星')
     const replaceRoute = vi.spyOn(useRouter(), 'replace')
@@ -66,13 +66,26 @@ describe('首頁', () => {
 
   it('水平滑動切換星球，忽略短距離與垂直滑動', async () => {
     await swipe(-120)
-    await expectSelected('木星')
+    await expectSelected('穀神星')
     await swipe(120)
     await expectSelected('火星')
     const replaceRoute = vi.spyOn(useRouter(), 'replace')
     await swipe(-30)
     await swipe(-80, 200)
     expect(replaceRoute).not.toHaveBeenCalled()
+  })
+
+  it('系外行星標示距離，太陽系天體則否', async () => {
+    const [solarSystem, exoplanets] = page.findAll('nav[aria-label="選擇星球"] [role="group"]')
+    expect(solarSystem!.findAll('button')).toHaveLength(16)
+    expect(solarSystem!.text()).not.toContain('光年外')
+    expect(exoplanets!.findAll('button').every(button => button.text().includes('光年外'))).toBe(true)
+
+    expect(page.find('article').text()).not.toContain('光年外')
+    await exoplanets!.find('button[aria-label^="WASP-76 b"]').trigger('click')
+    await expectSelected('WASP-76 b')
+    await vi.waitFor(() => expect(page.find('article').text()).toContain('634 光年外'))
+    expect(page.find('article').text()).toContain('平衡溫度')
   })
 
   it('停在第一顆星球時不會再往前', async () => {

@@ -3,11 +3,14 @@ set -eu
 
 DATA_DIR="${WEATHER_DATA_DIR:-.data/weather}"
 SOLAR_SYSTEM_URL='https://api.le-systeme-solaire.net/rest/bodies?data=id,avgTemp,gravity,sideralRotation'
+EXOPLANET_URL='https://exoplanetarchive.ipac.caltech.edu/TAP/sync?format=json&query=select+pl_name,pl_eqt,pl_rade,pl_bmasse,pl_orbper,sy_dist+from+pscomppars+where+pl_name+in'
+EXOPLANET_NAMES='(%27TRAPPIST-1+e%27,%2755+Cnc+e%27,%27HD+189733+b%27,%27K2-18+b%27,%27WASP-76+b%27,%27KELT-9+b%27)'
 DONKI_URL='https://ccmc.gsfc.nasa.gov/DONKI-API/get'
 SOLAR_WINDOW_DAYS=3
 SECONDS_FROM_UPDATE_TIME_TO_UTC_MIDNIGHT=7200
 
 BODIES_FILTER='.[0].bodies | arrays | map({ id, avgTemp, gravity, sideralRotation })'
+EXOPLANETS_FILTER='.[0] | arrays | select(length > 0) | map({ pl_name, pl_eqt, pl_rade, pl_bmasse, pl_orbper, sy_dist })'
 FLARES_FILTER='.[0] // [] | arrays | map({ classType })'
 EJECTIONS_FILTER='.[0] // [] | arrays | map({ cmeAnalyses: (.cmeAnalyses // [] | map({ isMostAccurate, speed })) })'
 
@@ -63,8 +66,8 @@ update_bodies() {
   printf 'Authorization: Bearer %s\n' "$NUXT_SOLAR_SYSTEM_TOKEN" | update_source bodies "$SOLAR_SYSTEM_URL" "$BODIES_FILTER"
 }
 
-update_solar_events() {
-  echo 'Accept: application/json' | update_source "$1" "$DONKI_URL/$2?$solar_period" "$3"
+update_public_source() {
+  echo 'Accept: application/json' | update_source "$1" "$2" "$3"
 }
 
 today="$(to_update_date now)"
@@ -74,7 +77,8 @@ solar_period="$(jq --null-input --raw-output --argjson days "$SOLAR_WINDOW_DAYS"
 exit_code=0
 
 update_bodies || exit_code=1
-update_solar_events flares FLR "$FLARES_FILTER" || exit_code=1
-update_solar_events ejections CME "$EJECTIONS_FILTER" || exit_code=1
+update_public_source exoplanets "$EXOPLANET_URL+$EXOPLANET_NAMES" "$EXOPLANETS_FILTER" || exit_code=1
+update_public_source flares "$DONKI_URL/FLR?$solar_period" "$FLARES_FILTER" || exit_code=1
+update_public_source ejections "$DONKI_URL/CME?$solar_period" "$EJECTIONS_FILTER" || exit_code=1
 
 exit "$exit_code"

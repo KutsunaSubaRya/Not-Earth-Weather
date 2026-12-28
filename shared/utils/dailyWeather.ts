@@ -14,7 +14,7 @@ const getLatestUpdateTime = (): number => {
 export const getForecastDate = (): string =>
   new Date(getLatestUpdateTime() + TAIPEI_UTC_OFFSET).toISOString().slice(0, 10)
 
-export const isWeatherFresh = ({ bodies, solar }: DailyWeather): boolean => {
+export const isWeatherFresh = ({ bodies, exoplanets, solar }: DailyWeather): boolean => {
   const latestUpdateTime = getLatestUpdateTime()
-  return [bodies, solar].every(snapshot => snapshot !== null && snapshot.updatedAt >= latestUpdateTime)
+  return [bodies, exoplanets, solar].every(snapshot => snapshot !== null && snapshot.updatedAt >= latestUpdateTime)
 }

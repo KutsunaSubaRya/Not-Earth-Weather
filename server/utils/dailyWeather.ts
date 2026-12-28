@@ -1,9 +1,11 @@
 import type { BodyPhysics, DailySnapshot, DailyWeather, SolarStatus } from '../../shared/types/weather'
 import { planets } from '../../app/data/planetsFallback'
+import { convertExoplanet, type ExoplanetRecord } from './exoplanets'
 import { summarizeSolarActivity, type CoronalMassEjection, type SolarFlare } from './solarActivity'
 
 interface DailyFile {
   bodies?: DailySnapshot<BodyPhysics[]>
+  exoplanets?: DailySnapshot<ExoplanetRecord[]>
   flares?: DailySnapshot<SolarFlare[]>
   ejections?: DailySnapshot<CoronalMassEjection[]>
 }
@@ -24,6 +26,11 @@ const selectPlanetBodies = ({ bodies }: DailyFile): DailySnapshot<BodyPhysics[]>
   return { ...bodies, data: bodies.data.filter(({ id }) => planetApiIds.has(id)) }
 }
 
+const createExoplanetSnapshot = ({ exoplanets }: DailyFile): DailySnapshot<BodyPhysics[]> | null => {
+  if (!exoplanets) return null
+  return { ...exoplanets, data: exoplanets.data.map(convertExoplanet) }
+}
+
 const createSolarSnapshot = ({ flares, ejections }: DailyFile): DailySnapshot<SolarStatus> | null => {
   if (!flares || !ejections) return null
   return {
@@ -34,5 +41,9 @@ const createSolarSnapshot = ({ flares, ejections }: DailyFile): DailySnapshot<So
 
 export const getDailyWeather = async (): Promise<DailyWeather> => {
   const latestFile = await readLatestFile()
-  return { bodies: selectPlanetBodies(latestFile), solar: createSolarSnapshot(latestFile) }
+  return {
+    bodies: selectPlanetBodies(latestFile),
+    exoplanets: createExoplanetSnapshot(latestFile),
+    solar: createSolarSnapshot(latestFile)
+  }
 }

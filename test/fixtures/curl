@@ -11,6 +11,7 @@ echo "$url $(cat)" >> "$CURL_LOG"
 case "$url" in
   *"${CURL_FAILURE:-none}"*) exit 22 ;;
   */bodies*) echo '{"bodies":[{"id":"mars","avgTemp":210,"gravity":3.71,"sideralRotation":24.6,"extra":1}]}' > "$output" ;;
+  *TAP/sync*) echo '[{"pl_name":"K2-18 b","pl_eqt":284,"pl_rade":2.37,"pl_bmasse":8.92,"pl_orbper":32.9,"sy_dist":38,"extra":1}]' > "$output" ;;
   */FLR*) printf '' > "$output" ;;
   */CME*) echo '[{"cmeAnalyses":[{"isMostAccurate":true,"speed":500,"extra":1}]},{"cmeAnalyses":null}]' > "$output" ;;
 esac

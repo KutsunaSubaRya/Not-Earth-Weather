@@ -22,5 +22,6 @@ export interface DailySnapshot<T> {
 
 export interface DailyWeather {
   bodies: DailySnapshot<BodyPhysics[]> | null
+  exoplanets: DailySnapshot<BodyPhysics[]> | null
   solar: DailySnapshot<SolarStatus> | null
 }

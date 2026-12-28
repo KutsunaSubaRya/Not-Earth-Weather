@@ -103,6 +103,7 @@ onBeforeUnmount(() => {
           <div class="space-y-3">
             <GlassCard :title="solarDetail ? '太陽活動' : '今日概況'" :icon="selectedReport.icon">
               <p class="text-pretty">{{ solarDetail }}{{ selectedPlanet.summary }}</p>
+              <p v-if="selectedPlanet.physics.distance" class="mt-2 text-sm text-pretty text-white/75">氣溫以「平衡溫度」推算，只計入恆星照射，不含大氣的保溫效果。</p>
             </GlassCard>
             <ForecastCard :report="selectedReport" />
             <DetailGrid :planet="selectedPlanet" />

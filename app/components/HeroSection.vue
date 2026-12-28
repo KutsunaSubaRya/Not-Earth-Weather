@@ -3,6 +3,7 @@ import type { PlanetReport } from '~/composables/useSolarWeather'
 
 const props = defineProps<{ report: PlanetReport }>()
 const today = computed(() => props.report.days[0])
+const distance = computed(() => describeDistance(props.report.planet))
 const badges = computed(() => [...props.report.planet.badges, '🧪 概念模擬'])
 </script>
 
@@ -10,6 +11,9 @@ const badges = computed(() => [...props.report.planet.badges, '🧪 概念模擬
   <section class="flex flex-col items-center py-10 text-center text-shadow-black/25 text-shadow-md sm:pt-16 sm:pb-14">
     <h1 class="text-4xl font-normal">{{ report.planet.name }}</h1>
     <p class="mt-1 text-base font-medium text-white/90">{{ report.planet.landmark }}</p>
+    <p v-if="distance" class="mt-1 flex items-center gap-1.5 text-base font-medium">
+      <UIcon name="i-lucide-telescope" class="size-4" />{{ distance }}
+    </p>
     <p class="mt-1 text-8xl leading-none font-extralight tracking-tight tabular-nums sm:text-9xl">
       {{ formatTemperature(report.temperature) }}
     </p>

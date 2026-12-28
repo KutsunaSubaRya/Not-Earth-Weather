@@ -11,7 +11,7 @@ export interface PlanetReport {
   icon: string
 }
 
-const CACHE_KEY = 'solar-weather:v3'
+const CACHE_KEY = 'solar-weather:v4'
 
 const readCachedWeather = (): DailyWeather | null => {
   try {
@@ -37,11 +37,12 @@ const createReport = (planet: PlanetConfig, days: ForecastDay[]): PlanetReport =
   return { planet, days, label, icon, temperature }
 }
 
-const mergePhysics = (fallback: Physics, measured?: Physics): Physics => ({
-  avgTemp: measured?.avgTemp || fallback.avgTemp,
-  gravity: measured?.gravity || fallback.gravity,
-  sideralRotation: measured?.sideralRotation || fallback.sideralRotation
-})
+const mergePhysics = (fallback: Physics, measured?: BodyPhysics): Physics => {
+  if (!measured) return fallback
+  const { id, ...measurements } = measured
+  const availableMeasurements = Object.fromEntries(Object.entries(measurements).filter(([, value]) => value))
+  return { ...fallback, ...availableMeasurements }
+}
 
 export const useSolarWeather = () => {
   const weather = useState<DailyWeather | null>('daily-weather', () => null)
@@ -66,7 +67,8 @@ export const useSolarWeather = () => {
   }
 
   const planets = computed<PlanetConfig[]>(() => {
-    const physicsById = new Map(weather.value?.bodies?.data.map(body => [body.id, body]))
+    const bodies = [weather.value?.bodies, weather.value?.exoplanets].flatMap(snapshot => snapshot?.data ?? [])
+    const physicsById = new Map(bodies.map(body => [body.id, body]))
     return fallbackPlanets.map(planet => ({
       ...planet,
       physics: mergePhysics(planet.physics, physicsById.get(planet.apiId))

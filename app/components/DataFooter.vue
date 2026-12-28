@@ -22,14 +22,16 @@ const describeSource = (sourceName: string, snapshot?: DailySnapshot<unknown> | 
 }
 
 const solarSource = computed(() => describeSource('NASA DONKI', props.weather?.solar))
+const exoplanetsSource = computed(() => describeSource('NASA Exoplanet Archive', props.weather?.exoplanets))
 const bodiesSource = computed(() => describeSource('Solar System OpenData', props.weather?.bodies))
 </script>
 
 <template>
   <footer class="mt-6 space-y-1 text-center text-xs text-balance text-white/80">
-    <p>每天早上 6:00（UTC+8）自動抓取一次 API，所有訪客共用同一份資料</p>
+    <p>每天早上 6:00（UTC+8）自動向各 API 抓取一次資料，所有訪客共用同一份資料</p>
     <p>太陽活動：{{ solarSource }}</p>
-    <p>物理數據：{{ bodiesSource }}</p>
+    <p>太陽系天體：{{ bodiesSource }}</p>
+    <p>系外行星：{{ exoplanetsSource }}</p>
     <p>氣溫與 15 日預報由平均溫度推算，日期以地球日計，僅供趣味參考</p>
     <p class="pt-2">
       © 2026

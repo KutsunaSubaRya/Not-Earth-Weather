@@ -17,7 +17,7 @@ const handleSelect = (planetId: string): void => emit('select', planetId)
       :key="planet.id"
       type="button"
       tabindex="0"
-      class="grid h-11 w-6 cursor-pointer place-items-center transition-opacity focus-visible:outline-2 focus-visible:outline-white"
+      class="grid h-11 max-w-6 min-w-0 flex-1 cursor-pointer place-items-center transition-opacity focus-visible:outline-2 focus-visible:outline-white"
       :class="planet.id === selectedId ? 'opacity-100' : 'opacity-40'"
       :aria-label="planet.name"
       :aria-current="planet.id === selectedId"

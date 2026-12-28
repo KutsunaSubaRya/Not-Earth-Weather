@@ -1,0 +1,28 @@
+{
+  "id": "eris",
+  "apiId": "eris",
+  "name": "鬩神星",
+  "landmark": "甲烷霜原",
+  "physics": { "avgTemp": 42, "gravity": 0.82, "sideralRotation": 25.92 },
+  "dayOffset": 4,
+  "nightOffset": -6,
+  "volatility": 2,
+  "atmosphere": [],
+  "atmosphereNote": "推測已凍結成地表冰霜",
+  "badges": ["❄️ 極寒", "⚪ 高反光冰面"],
+  "chanceLabel": "甲烷霜",
+  "conditions": [
+    { "label": "霜原反光", "icon": "i-lucide-sparkles", "weight": 5 },
+    {
+      "label": "甲烷霜",
+      "icon": "i-lucide-snowflake",
+      "weight": 3,
+      "chanceRange": [30, 70],
+      "tempShift": -1
+    },
+    { "label": "寒夜晴空", "icon": "i-lucide-moon-star", "weight": 3 }
+  ],
+  "summary": "它的發現促成了行星定義的修訂，讓冥王星在 2006 年改列為矮行星。",
+  "warning": { "title": "極寒遙遠", "text": "目前距離太陽約 95 天文單位，太陽看起來只是一顆特別亮的星。" },
+  "theme": { "sky": ["#0a0f1a", "#33435a", "#a3b1bd"], "glow": "#f4f8ff", "particle": "snow" }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "k2-18-b",
+  "apiId": "K2-18 b",
+  "name": "K2-18 b",
+  "landmark": "獅子座",
+  "physics": { "avgTemp": 284, "gravity": 15.57, "orbitalPeriod": 32.9396, "distance": 124 },
+  "dayOffset": 8,
+  "nightOffset": -9,
+  "volatility": 6,
+  "atmosphere": [
+    { "name": "氫與氦", "percent": 98 },
+    { "name": "甲烷", "percent": 1 },
+    { "name": "二氧化碳", "percent": 1 }
+  ],
+  "atmosphereNote": "依韋伯望遠鏡觀測推估，仍有爭議",
+  "badges": ["🌡️ 適居帶", "🔭 韋伯觀測目標"],
+  "chanceLabel": "降水",
+  "conditions": [
+    { "label": "氫氣濃霧", "icon": "i-lucide-cloud-fog", "weight": 5, "chanceRange": [20, 45] },
+    { "label": "高空雲層", "icon": "i-lucide-cloudy", "weight": 4, "chanceRange": [30, 60] },
+    {
+      "label": "疑似水雲降雨",
+      "icon": "i-lucide-cloud-rain",
+      "weight": 3,
+      "chanceRange": [50, 85],
+      "tempShift": -3
+    }
+  ],
+  "summary": "質量約為地球的 9 倍。韋伯望遠鏡在大氣中測到甲烷，是否有海洋仍無定論。",
+  "warning": { "title": "高壓大氣", "text": "可能沒有可以降落的固體表面，越往下壓力越大。" },
+  "theme": { "sky": ["#061a24", "#175066", "#5fa9a8"], "glow": "#c5f2ea", "particle": "haze" }
+}

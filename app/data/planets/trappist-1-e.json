@@ -1,0 +1,28 @@
+{
+  "id": "trappist-1-e",
+  "apiId": "TRAPPIST-1 e",
+  "name": "TRAPPIST-1 e",
+  "landmark": "寶瓶座",
+  "physics": { "avgTemp": 249.7, "gravity": 8.02, "orbitalPeriod": 6.101, "distance": 40.5 },
+  "dayOffset": 22,
+  "nightOffset": -38,
+  "volatility": 8,
+  "atmosphere": [],
+  "atmosphereNote": "尚未確認是否有大氣",
+  "badges": ["🌡️ 適居帶", "🌍 接近地球大小"],
+  "chanceLabel": "降雪",
+  "conditions": [
+    { "label": "紅色薄暮", "icon": "i-lucide-sunset", "weight": 5 },
+    { "label": "晨昏線陣風", "icon": "i-lucide-wind", "weight": 3, "chanceRange": [30, 60] },
+    {
+      "label": "永夜面降雪",
+      "icon": "i-lucide-snowflake",
+      "weight": 3,
+      "chanceRange": [40, 75],
+      "tempShift": -6
+    }
+  ],
+  "summary": "圍繞一顆暗紅色的小恆星運行，推測永遠以同一面朝向恆星。同一個系統裡共有七顆岩石行星。",
+  "warning": { "title": "恆星閃焰", "text": "母恆星經常爆發閃焰，地表可能承受強烈輻射。" },
+  "theme": { "sky": ["#1a0c12", "#5a2a2c", "#c07a58"], "glow": "#ff9d76", "particle": "snow" }
+}

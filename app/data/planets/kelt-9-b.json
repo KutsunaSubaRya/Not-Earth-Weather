@@ -1,0 +1,34 @@
+{
+  "id": "kelt-9-b",
+  "apiId": "KELT-9 b",
+  "name": "KELT-9 b",
+  "landmark": "天鵝座",
+  "physics": { "avgTemp": 3921, "gravity": 19.06, "orbitalPeriod": 1.4811, "distance": 667 },
+  "dayOffset": 600,
+  "nightOffset": -900,
+  "volatility": 90,
+  "atmosphere": [{ "name": "氫", "percent": 86 }, { "name": "氦", "percent": 14 }],
+  "atmosphereNote": "依氣態巨行星推估，已測到鐵與鈦",
+  "badges": ["🔥 極熱", "☄️ 大氣逃逸"],
+  "chanceLabel": "大氣逃逸",
+  "conditions": [
+    { "label": "金屬蒸氣晴空", "icon": "i-lucide-sun", "weight": 5, "chanceRange": [60, 85] },
+    {
+      "label": "氫氣外流",
+      "icon": "i-lucide-wind",
+      "weight": 3,
+      "chanceRange": [70, 100],
+      "tempShift": 40
+    },
+    {
+      "label": "紫外線風暴",
+      "icon": "i-lucide-zap",
+      "weight": 3,
+      "chanceRange": [60, 95],
+      "tempShift": 70
+    }
+  ],
+  "summary": "目前已知最熱的行星之一，比許多恆星還熱。高溫會把氫分子拆成原子。",
+  "warning": { "title": "恆星級高溫", "text": "白晝面估計超過 4,000 度，任何已知材料都會熔化。" },
+  "theme": { "sky": ["#1b1430", "#8a4a4a", "#f2b56a"], "glow": "#fff0cf", "particle": "embers" }
+}

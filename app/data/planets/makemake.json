@@ -1,0 +1,28 @@
+{
+  "id": "makemake",
+  "apiId": "makemake",
+  "name": "鳥神星",
+  "landmark": "甲烷冰原",
+  "physics": { "avgTemp": 32, "gravity": 0.5, "sideralRotation": 22.56 },
+  "dayOffset": 5,
+  "nightOffset": -3,
+  "volatility": 1.5,
+  "atmosphere": [],
+  "atmosphereNote": "未偵測到全球性大氣",
+  "badges": ["❄️ 極寒", "🧊 甲烷冰"],
+  "chanceLabel": "甲烷霜",
+  "conditions": [
+    { "label": "甲烷冰原晴朗", "icon": "i-lucide-sun-dim", "weight": 5 },
+    {
+      "label": "甲烷霜",
+      "icon": "i-lucide-snowflake",
+      "weight": 3,
+      "chanceRange": [30, 60],
+      "tempShift": -1
+    },
+    { "label": "寒夜晴空", "icon": "i-lucide-moon-star", "weight": 3 }
+  ],
+  "summary": "表面覆蓋著凍結的甲烷與乙烷，受陽光長期照射後染成紅褐色。",
+  "warning": { "title": "極寒真空", "text": "陽光從太陽出發，要七個多小時才會抵達這裡。" },
+  "theme": { "sky": ["#140a0c", "#4a2620", "#a06a4e"], "glow": "#f0c3a4", "particle": "snow" }
+}

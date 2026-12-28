@@ -1,7 +1,9 @@
 export interface Physics {
   avgTemp: number
   gravity: number
-  sideralRotation: number
+  sideralRotation?: number
+  orbitalPeriod?: number
+  distance?: number
 }
 
 export interface BodyPhysics extends Physics {

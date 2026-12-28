@@ -1,0 +1,28 @@
+{
+  "id": "hd-189733-b",
+  "apiId": "HD 189733 b",
+  "name": "HD 189733 b",
+  "landmark": "狐狸座",
+  "physics": { "avgTemp": 1209, "gravity": 21.95, "orbitalPeriod": 2.2186, "distance": 64.46 },
+  "dayOffset": 60,
+  "nightOffset": -230,
+  "volatility": 40,
+  "atmosphere": [{ "name": "氫", "percent": 86 }, { "name": "氦", "percent": 14 }],
+  "atmosphereNote": "依氣態巨行星推估，已測到水氣與二氧化碳",
+  "badges": ["🔥 極熱", "🔪 玻璃雨"],
+  "chanceLabel": "玻璃雨",
+  "conditions": [
+    { "label": "側向玻璃雨", "icon": "i-lucide-cloud-hail", "weight": 5, "chanceRange": [70, 95] },
+    {
+      "label": "超音速強風",
+      "icon": "i-lucide-wind",
+      "weight": 4,
+      "chanceRange": [60, 90],
+      "tempShift": -20
+    },
+    { "label": "矽酸鹽雲", "icon": "i-lucide-cloudy", "weight": 3, "chanceRange": [30, 55] }
+  ],
+  "summary": "深藍色不是海洋，而是大氣中的矽酸鹽微粒散射光線所致。玻璃般的微粒可能隨強風橫著飛。",
+  "warning": { "title": "超音速強風", "text": "推估風速可達每小時 8,700 公里，約為音速的 7 倍。" },
+  "theme": { "sky": ["#050d26", "#12397a", "#3f83c9"], "glow": "#a9d4ff", "particle": "storm" }
+}

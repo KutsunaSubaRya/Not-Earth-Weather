@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <clipPath id="disc"><circle cx="200" cy="200" r="192"/></clipPath>
+    <filter id="crust" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="5" seed="14"/>
+      <feColorMatrix values="0 0 0 0 0.059  0 0 0 0 0.024  0 0 0 0 0.020  7 0 0 0 -3"/>
+    </filter>
+    <filter id="magma" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.01" numOctaves="5" seed="3"/>
+      <feColorMatrix values="0 0 0 0 1.000  0 0 0 0 0.478  0 0 0 0 0.110  9 0 0 0 -4.7"/>
+    </filter>
+    <filter id="glare" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="5" seed="27"/>
+      <feColorMatrix values="0 0 0 0 1.000  0 0 0 0 0.843  0 0 0 0 0.416  9 0 0 0 -5.6"/>
+    </filter>
+    <filter id="crack" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="4" seed="4" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="40" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="soft"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="4" seed="4" result="noise"/>
+      <feDisplacementMap in="soft" in2="noise" scale="40" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <radialGradient id="shade" cx="0.32" cy="0.28" r="0.82">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.18"/>
+      <stop offset="0.35" stop-color="#000" stop-opacity="0"/>
+      <stop offset="0.7" stop-color="#200400" stop-opacity="0.38"/>
+      <stop offset="0.9" stop-color="#140200" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#0a0100" stop-opacity="0.94"/>
+    </radialGradient>
+  </defs>
+  <g clip-path="url(#disc)">
+    <rect width="400" height="400" fill="#4a1409"/>
+    <rect width="400" height="400" filter="url(#crust)" opacity="0.95"/>
+    <rect width="400" height="400" filter="url(#magma)" opacity="0.9"/>
+    <rect width="400" height="400" filter="url(#glare)" opacity="0.85"/>
+    <g fill="none" stroke="#ff5a14" stroke-opacity="0.75" filter="url(#glow)">
+      <path d="M64 67Q265 297 259 381" stroke-width="2"/>
+      <path d="M302 40Q145 101 29 283" stroke-width="3"/>
+      <path d="M344 324Q144 210 49 85" stroke-width="3"/>
+      <path d="M389 216Q151 292 32 288" stroke-width="6"/>
+      <path d="M302 360Q121 226 205 10" stroke-width="3"/>
+      <path d="M328 340Q91 260 239 14" stroke-width="3"/>
+      <path d="M332 63Q302 209 135 379" stroke-width="3"/>
+      <path d="M279 373Q133 302 292 34" stroke-width="6"/>
+      <path d="M143 381Q127 122 205 10" stroke-width="2"/>
+      <path d="M107 365Q219 221 373 122" stroke-width="4.5"/>
+      <path d="M374 277Q157 243 11 176" stroke-width="3"/>
+      <path d="M11 222Q103 305 382 255" stroke-width="2"/>
+      <path d="M380 140Q179 211 44 308" stroke-width="6"/>
+      <path d="M73 342Q92 100 347 80" stroke-width="3"/>
+      <path d="M65 67Q116 144 178 389" stroke-width="6"/>
+      <path d="M94 358Q205 261 257 19" stroke-width="2"/>
+      <path d="M39 98Q171 155 282 372" stroke-width="6"/>
+    </g>
+    <g fill="none" stroke="#ffd98a" stroke-opacity="0.9" filter="url(#crack)">
+      <path d="M64 67Q265 297 259 381" stroke-width="0.8"/>
+      <path d="M302 40Q145 101 29 283" stroke-width="1.2"/>
+      <path d="M344 324Q144 210 49 85" stroke-width="1.2"/>
+      <path d="M389 216Q151 292 32 288" stroke-width="2.4"/>
+      <path d="M302 360Q121 226 205 10" stroke-width="1.2"/>
+      <path d="M328 340Q91 260 239 14" stroke-width="1.2"/>
+      <path d="M332 63Q302 209 135 379" stroke-width="1.2"/>
+      <path d="M279 373Q133 302 292 34" stroke-width="2.4"/>
+      <path d="M143 381Q127 122 205 10" stroke-width="0.8"/>
+      <path d="M107 365Q219 221 373 122" stroke-width="1.8"/>
+      <path d="M374 277Q157 243 11 176" stroke-width="1.2"/>
+      <path d="M11 222Q103 305 382 255" stroke-width="0.8"/>
+      <path d="M380 140Q179 211 44 308" stroke-width="2.4"/>
+      <path d="M73 342Q92 100 347 80" stroke-width="1.2"/>
+      <path d="M65 67Q116 144 178 389" stroke-width="2.4"/>
+      <path d="M94 358Q205 261 257 19" stroke-width="0.8"/>
+      <path d="M39 98Q171 155 282 372" stroke-width="2.4"/>
+    </g>
+    <circle cx="200" cy="200" r="193" fill="url(#shade)"/>
+  </g>
+</svg>

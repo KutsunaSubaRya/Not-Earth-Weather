@@ -1,0 +1,28 @@
+{
+  "id": "haumea",
+  "apiId": "haumea",
+  "name": "妊神星",
+  "landmark": "暗紅斑",
+  "physics": { "avgTemp": 50, "gravity": 0.401, "sideralRotation": 3.92 },
+  "dayOffset": 4,
+  "nightOffset": -5,
+  "volatility": 2,
+  "atmosphere": [],
+  "atmosphereNote": "未偵測到大氣",
+  "badges": ["❄️ 極寒", "🥚 橢球外形"],
+  "chanceLabel": "冰晶",
+  "conditions": [
+    { "label": "結晶冰反光", "icon": "i-lucide-sparkles", "weight": 5 },
+    {
+      "label": "星環掩光",
+      "icon": "i-lucide-orbit",
+      "weight": 3,
+      "chanceRange": [30, 60],
+      "tempShift": -1
+    },
+    { "label": "寒夜晴空", "icon": "i-lucide-moon-star", "weight": 3 }
+  ],
+  "summary": "不到 4 小時就自轉一圈，把自己甩成了橢球。擁有一道細環與兩顆衛星。",
+  "warning": { "title": "高速自轉", "text": "一天只有約 4 小時，日出後不到 2 小時就天黑。" },
+  "theme": { "sky": ["#0d1020", "#2f3957", "#8f9ab5"], "glow": "#eef3ff", "particle": "stars", "hasRing": true }
+}

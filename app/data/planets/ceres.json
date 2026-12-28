@@ -1,0 +1,28 @@
+{
+  "id": "ceres",
+  "apiId": "ceres",
+  "name": "穀神星",
+  "landmark": "歐卡托撞擊坑",
+  "physics": { "avgTemp": 168, "gravity": 0.28, "sideralRotation": 9.07 },
+  "dayOffset": 45,
+  "nightOffset": -45,
+  "volatility": 5,
+  "atmosphere": [{ "name": "水氣", "percent": 100 }],
+  "atmosphereNote": "極稀薄，由地表的冰昇華產生",
+  "badges": ["❄️ 極寒", "🧂 鹽類亮斑"],
+  "chanceLabel": "水氣",
+  "conditions": [
+    { "label": "暗灰晴空", "icon": "i-lucide-sun-dim", "weight": 6 },
+    { "label": "微量水氣", "icon": "i-lucide-droplets", "weight": 2, "chanceRange": [10, 30] },
+    {
+      "label": "永夜坑冰霜",
+      "icon": "i-lucide-snowflake",
+      "weight": 2,
+      "chanceRange": [30, 60],
+      "tempShift": -5
+    }
+  ],
+  "summary": "小行星帶中最大的天體。歐卡托撞擊坑的亮斑，是地下鹵水湧出後留下的鹽。",
+  "warning": { "title": "近乎真空", "text": "重力不到地球的 3%，用力一跳會在空中停留很久。" },
+  "theme": { "sky": ["#0c0d12", "#2c2f38", "#6b6d74"], "glow": "#dfe6f2", "particle": "stars" }
+}

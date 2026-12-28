@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <clipPath id="disc"><circle cx="200" cy="200" r="192"/></clipPath>
+    <radialGradient id="crater" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#000" stop-opacity="0.12"/>
+      <stop offset="0.75" stop-color="#000" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.12"/>
+    </radialGradient>
+    <filter id="rough" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="4" seed="3" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="tholin" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.008" numOctaves="5" seed="17"/>
+      <feColorMatrix values="0 0 0 0 0.420  0 0 0 0 0.176  0 0 0 0 0.110  8 0 0 0 -4.2"/>
+    </filter>
+    <filter id="methane" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.016" numOctaves="5" seed="9"/>
+      <feColorMatrix values="0 0 0 0 0.969  0 0 0 0 0.863  0 0 0 0 0.761  6 0 0 0 -3"/>
+    </filter>
+    <filter id="dust" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.1" numOctaves="3" seed="2"/>
+      <feColorMatrix values="0 0 0 0 0.290  0 0 0 0 0.122  0 0 0 0 0.078  3 0 0 0 -1.6"/>
+    </filter>
+    <filter id="frosted" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="soft"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="4" seed="5" result="noise"/>
+      <feDisplacementMap in="soft" in2="noise" scale="34" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <radialGradient id="shade" cx="0.32" cy="0.28" r="0.82">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.1"/>
+      <stop offset="0.3" stop-color="#000" stop-opacity="0"/>
+      <stop offset="0.62" stop-color="#000" stop-opacity="0.42"/>
+      <stop offset="0.85" stop-color="#000" stop-opacity="0.86"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.97"/>
+    </radialGradient>
+  </defs>
+  <g clip-path="url(#disc)">
+    <rect width="400" height="400" fill="#b5694a"/>
+    <rect width="400" height="400" filter="url(#tholin)" opacity="0.8"/>
+    <rect width="400" height="400" filter="url(#methane)" opacity="0.6"/>
+    <rect width="400" height="400" filter="url(#dust)" opacity="0.35"/>
+    <g fill="#fdeee0" opacity="0.75" filter="url(#frosted)">
+      <ellipse cx="170" cy="40" rx="96" ry="34"/>
+      <ellipse cx="112" cy="196" rx="46" ry="20"/>
+      <ellipse cx="236" cy="262" rx="58" ry="18"/>
+    </g>
+    <g fill="url(#crater)" stroke="#fff" stroke-opacity="0.2" stroke-width="1.2" filter="url(#rough)">
+      <ellipse cx="226" cy="375" rx="1.0" ry="2.5" transform="rotate(82 226 375)"/>
+      <ellipse cx="185" cy="150" rx="2.4" ry="2.5" transform="rotate(254 185 150)"/>
+      <ellipse cx="282" cy="200" rx="3.5" ry="3.9" transform="rotate(360 282 200)"/>
+      <ellipse cx="83" cy="231" rx="2.3" ry="3.0" transform="rotate(165 83 231)"/>
+      <ellipse cx="258" cy="353" rx="1.3" ry="2.5" transform="rotate(69 258 353)"/>
+      <ellipse cx="203" cy="225" rx="2.5" ry="2.5" transform="rotate(84 203 225)"/>
+      <ellipse cx="57" cy="294" rx="1.2" ry="2.7" transform="rotate(147 57 294)"/>
+      <ellipse cx="269" cy="260" rx="9.0" ry="10.2" transform="rotate(41 269 260)"/>
+      <ellipse cx="331" cy="255" rx="1.8" ry="2.7" transform="rotate(23 331 255)"/>
+      <ellipse cx="144" cy="111" rx="3.6" ry="4.3" transform="rotate(238 144 111)"/>
+      <ellipse cx="55" cy="202" rx="5.1" ry="7.8" transform="rotate(179 55 202)"/>
+      <ellipse cx="141" cy="167" rx="2.3" ry="2.5" transform="rotate(209 141 167)"/>
+      <ellipse cx="319" cy="158" rx="1.9" ry="2.5" transform="rotate(341 319 158)"/>
+      <ellipse cx="329" cy="154" rx="3.3" ry="4.8" transform="rotate(341 329 154)"/>
+      <ellipse cx="271" cy="135" rx="2.3" ry="2.6" transform="rotate(317 271 135)"/>
+      <ellipse cx="248" cy="154" rx="4.9" ry="5.2" transform="rotate(316 248 154)"/>
+    </g>
+    <circle cx="200" cy="200" r="193" fill="url(#shade)"/>
+  </g>
+</svg>

@@ -1,0 +1,34 @@
+{
+  "id": "wasp-76-b",
+  "apiId": "WASP-76 b",
+  "name": "WASP-76 b",
+  "landmark": "雙魚座",
+  "physics": { "avgTemp": 2228, "gravity": 6.45, "orbitalPeriod": 1.8099, "distance": 634 },
+  "dayOffset": 440,
+  "nightOffset": -620,
+  "volatility": 70,
+  "atmosphere": [{ "name": "氫", "percent": 86 }, { "name": "氦", "percent": 14 }],
+  "atmosphereNote": "依氣態巨行星推估，已測到鐵蒸氣",
+  "badges": ["🔥 極熱", "🌧️ 鐵雨"],
+  "chanceLabel": "鐵雨",
+  "conditions": [
+    {
+      "label": "鐵雨",
+      "icon": "i-lucide-cloud-rain",
+      "weight": 5,
+      "chanceRange": [70, 95],
+      "tempShift": -40
+    },
+    { "label": "鐵蒸氣雲", "icon": "i-lucide-cloudy", "weight": 4, "chanceRange": [40, 70] },
+    {
+      "label": "晨昏線狂風",
+      "icon": "i-lucide-wind",
+      "weight": 3,
+      "chanceRange": [50, 80],
+      "tempShift": -20
+    }
+  ],
+  "summary": "白晝面的高溫能讓鐵汽化，鐵蒸氣被風吹到夜晚面後冷卻，可能凝結成鐵雨。",
+  "warning": { "title": "熔融金屬", "text": "一般雨傘無效，落下的可能是液態鐵。" },
+  "theme": { "sky": ["#1c0a0a", "#6b2415", "#d98240"], "glow": "#ffc68a", "particle": "acid" }
+}

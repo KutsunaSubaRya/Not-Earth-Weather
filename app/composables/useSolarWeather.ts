@@ -1,4 +1,4 @@
-import type { DailyWeather, Physics } from '#shared/types/weather'
+import type { BodyPhysics, DailyWeather, Physics } from '#shared/types/weather'
 import { planets as fallbackPlanets } from '~/data/planetsFallback'
 import type { PlanetConfig } from '~/types/planet'
 import type { ForecastDay } from '~/utils/forecast'

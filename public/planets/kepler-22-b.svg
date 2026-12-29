@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <clipPath id="disc"><circle cx="200" cy="200" r="192"/></clipPath>
+    <filter id="depth" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.009 0.014" numOctaves="5" seed="20"/>
+      <feColorMatrix values="0 0 0 0 0.024  0 0 0 0 0.149  0 0 0 0 0.310  7 0 0 0 -3.5"/>
+    </filter>
+    <filter id="shoal" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="5" seed="48"/>
+      <feColorMatrix values="0 0 0 0 0.247  0 0 0 0 0.639  0 0 0 0 0.722  8 0 0 0 -4.6"/>
+    </filter>
+    <filter id="clouds" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.008 0.022" numOctaves="6" seed="11"/>
+      <feColorMatrix values="0 0 0 0 1.000  0 0 0 0 1.000  0 0 0 0 1.000  8 0 0 0 -4.3"/>
+    </filter>
+    <filter id="swirl" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="soft"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="4" seed="9" result="noise"/>
+      <feDisplacementMap in="soft" in2="noise" scale="46" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <radialGradient id="shade" cx="0.32" cy="0.28" r="0.82">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.1"/>
+      <stop offset="0.3" stop-color="#000" stop-opacity="0"/>
+      <stop offset="0.62" stop-color="#000" stop-opacity="0.42"/>
+      <stop offset="0.85" stop-color="#000" stop-opacity="0.86"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.97"/>
+    </radialGradient>
+  </defs>
+  <g clip-path="url(#disc)">
+    <rect width="400" height="400" fill="#17568f"/>
+    <rect width="400" height="400" filter="url(#depth)" opacity="0.85"/>
+    <rect width="400" height="400" filter="url(#shoal)" opacity="0.6"/>
+    <g transform="rotate(-16 200 200)">
+      <rect x="-60" y="-60" width="520" height="520" filter="url(#clouds)" opacity="0.85"/>
+    </g>
+    <g fill="none" stroke="#fff" stroke-linecap="round" stroke-opacity="0.75" filter="url(#swirl)">
+      <path d="M118 236c10-34 58-34 62-4 2 24-34 30-38 8" stroke-width="9"/>
+      <path d="M96 250c4-60 96-72 106-14" stroke-width="5"/>
+    </g>
+    <circle cx="200" cy="200" r="193" fill="url(#shade)"/>
+  </g>
+</svg>

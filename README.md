@@ -6,7 +6,7 @@
 
 **繁體中文** | [English](README.en.md)
 
-以 iOS「天氣」App 為靈感的網站，可查看 16 個太陽系天體與 6 顆系外行星的天氣，從太陽、冥王星到 667 光年外的 KELT-9 b，唯獨沒有地球。
+以 iOS「天氣」App 為靈感的網站，可查看 16 個太陽系天體與 16 顆系外行星的天氣，從太陽、冥王星到 1,799 光年外的 Kepler-452 b，唯獨沒有地球。
 
 [![CI/CD](https://img.shields.io/github/actions/workflow/status/KutsunaSubaRya/Not-Earth-Weather/cd.yaml?branch=main&style=flat-square&label=CI%2FCD)](https://github.com/KutsunaSubaRya/Not-Earth-Weather/actions/workflows/cd.yaml)
 [![測試覆蓋率](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FKutsunaSubaRya%2FNot-Earth-Weather%2Fbadges%2Fcoverage-summary.json&query=%24.total.lines.pct&suffix=%25&style=flat-square&label=coverage&color=2ea44f)](https://github.com/KutsunaSubaRya/Not-Earth-Weather/actions/workflows/cd.yaml)
@@ -14,7 +14,7 @@
 [![Last commit](https://img.shields.io/github/last-commit/KutsunaSubaRya/Not-Earth-Weather?style=flat-square)](https://github.com/KutsunaSubaRya/Not-Earth-Weather/commits/main)
 [![License](https://img.shields.io/github/license/KutsunaSubaRya/Not-Earth-Weather?style=flat-square)](LICENSE)
 
-[星球圖鑑](#星球圖鑑) · [使用 Docker 執行](#使用-docker-執行) · [本機開發](#本機開發) · [每日資料更新](#每日資料更新)
+[**線上網站**](https://alien-weather.subarya.me) · [星球圖鑑](#星球圖鑑) · [使用 Docker 執行](#使用-docker-執行) · [本機開發](#本機開發) · [每日資料更新](#每日資料更新)
 
 <p><img src="docs/images/desktop.webp" alt="桌面版：土星的天氣預報"></p>
 <p><img src="docs/images/mobile.webp" alt="手機版：太陽、妊神星、HD 189733 b 與冥王星"></p>
@@ -52,12 +52,24 @@
 
 <table align="center">
   <tr>
-    <td align="center" width="140"><img src="public/planets/trappist-1-e.svg" width="72" height="72" alt=""><br><b>TRAPPIST-1 e</b><br>−23°C<br><sub>41 光年外</sub></td>
-    <td align="center" width="140"><img src="public/planets/55-cancri-e.svg" width="72" height="72" alt=""><br><b>55 Cancri e</b><br>1685°C<br><sub>41 光年外</sub></td>
-    <td align="center" width="140"><img src="public/planets/hd-189733-b.svg" width="72" height="72" alt=""><br><b>HD 189733 b</b><br>936°C<br><sub>64 光年外</sub></td>
-    <td align="center" width="140"><img src="public/planets/k2-18-b.svg" width="72" height="72" alt=""><br><b>K2-18 b</b><br>11°C<br><sub>124 光年外</sub></td>
-    <td align="center" width="140"><img src="public/planets/wasp-76-b.svg" width="72" height="72" alt=""><br><b>WASP-76 b</b><br>1955°C<br><sub>634 光年外</sub></td>
-    <td align="center" width="140"><img src="public/planets/kelt-9-b.svg" width="72" height="72" alt=""><br><b>KELT-9 b</b><br>3648°C<br><sub>667 光年外</sub></td>
+    <td align="center" width="105"><img src="public/planets/proxima-centauri-b.svg" width="72" height="72" alt=""><br><b>比鄰星 b</b><br>−55°C<br><sub>4.2 光年外</sub></td>
+    <td align="center" width="105"><img src="public/planets/trappist-1-e.svg" width="72" height="72" alt=""><br><b>TRAPPIST-1 e</b><br>−23°C<br><sub>41 光年外</sub></td>
+    <td align="center" width="105"><img src="public/planets/55-cancri-e.svg" width="72" height="72" alt=""><br><b>55 Cancri e</b><br>1685°C<br><sub>41 光年外</sub></td>
+    <td align="center" width="105"><img src="public/planets/gj-1214-b.svg" width="72" height="72" alt=""><br><b>GJ 1214 b</b><br>294°C<br><sub>48 光年外</sub></td>
+    <td align="center" width="105"><img src="public/planets/51-pegasi-b.svg" width="72" height="72" alt=""><br><b>51 Pegasi b</b><br>1056°C<br><sub>50 光年外</sub></td>
+    <td align="center" width="105"><img src="public/planets/hd-189733-b.svg" width="72" height="72" alt=""><br><b>HD 189733 b</b><br>936°C<br><sub>64 光年外</sub></td>
+    <td align="center" width="105"><img src="public/planets/k2-18-b.svg" width="72" height="72" alt=""><br><b>K2-18 b</b><br>11°C<br><sub>124 光年外</sub></td>
+    <td align="center" width="105"><img src="public/planets/hd-209458-b.svg" width="72" height="72" alt=""><br><b>HD 209458 b</b><br>1186°C<br><sub>158 光年外</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="105"><img src="public/planets/kepler-16-b.svg" width="72" height="72" alt=""><br><b>Kepler-16 b</b><br>−67°C<br><sub>245 光年外</sub></td>
+    <td align="center" width="105"><img src="public/planets/kepler-186-f.svg" width="72" height="72" alt=""><br><b>Kepler-186 f</b><br>−96°C<br><sub>579 光年外</sub></td>
+    <td align="center" width="105"><img src="public/planets/wasp-76-b.svg" width="72" height="72" alt=""><br><b>WASP-76 b</b><br>1955°C<br><sub>634 光年外</sub></td>
+    <td align="center" width="105"><img src="public/planets/kepler-22-b.svg" width="72" height="72" alt=""><br><b>Kepler-22 b</b><br>6°C<br><sub>635 光年外</sub></td>
+    <td align="center" width="105"><img src="public/planets/kelt-9-b.svg" width="72" height="72" alt=""><br><b>KELT-9 b</b><br>3648°C<br><sub>667 光年外</sub></td>
+    <td align="center" width="105"><img src="public/planets/wasp-39-b.svg" width="72" height="72" alt=""><br><b>WASP-39 b</b><br>893°C<br><sub>698 光年外</sub></td>
+    <td align="center" width="105"><img src="public/planets/wasp-12-b.svg" width="72" height="72" alt=""><br><b>WASP-12 b</b><br>2328°C<br><sub>1,394 光年外</sub></td>
+    <td align="center" width="105"><img src="public/planets/kepler-452-b.svg" width="72" height="72" alt=""><br><b>Kepler-452 b</b><br>−8°C<br><sub>1,800 光年外</sub></td>
   </tr>
 </table>
 

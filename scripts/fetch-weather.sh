@@ -4,7 +4,7 @@ set -eu
 DATA_DIR="${WEATHER_DATA_DIR:-.data/weather}"
 SOLAR_SYSTEM_URL='https://api.le-systeme-solaire.net/rest/bodies?data=id,avgTemp,gravity,sideralRotation'
 EXOPLANET_URL='https://exoplanetarchive.ipac.caltech.edu/TAP/sync?format=json&query=select+pl_name,pl_eqt,pl_rade,pl_bmasse,pl_orbper,sy_dist+from+pscomppars+where+pl_name+in'
-EXOPLANET_NAMES='(%27TRAPPIST-1+e%27,%2755+Cnc+e%27,%27HD+189733+b%27,%27K2-18+b%27,%27WASP-76+b%27,%27KELT-9+b%27)'
+EXOPLANET_NAMES='(%27TRAPPIST-1+e%27,%2755+Cnc+e%27,%27HD+189733+b%27,%27K2-18+b%27,%27WASP-76+b%27,%27KELT-9+b%27,%27Proxima+Cen+b%27,%27GJ+1214+b%27,%2751+Peg+b%27,%27HD+209458+b%27,%27Kepler-16+b%27,%27Kepler-186+f%27,%27Kepler-22+b%27,%27WASP-39+b%27,%27WASP-12+b%27,%27Kepler-452+b%27)'
 DONKI_URL='https://ccmc.gsfc.nasa.gov/DONKI-API/get'
 SOLAR_WINDOW_DAYS=3
 SECONDS_FROM_UPDATE_TIME_TO_UTC_MIDNIGHT=7200

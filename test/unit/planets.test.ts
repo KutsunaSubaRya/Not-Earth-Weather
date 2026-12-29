@@ -3,9 +3,9 @@ import { describe, expect, it } from 'vitest'
 import { planets } from '../../app/data/planetsFallback'
 
 describe('星球設定', () => {
-  it('收錄 22 顆不重複的星球，且不包含地球', () => {
+  it('收錄 32 顆不重複的星球，且不包含地球', () => {
     const planetIds = planets.map(({ id }) => id)
-    expect(new Set(planetIds).size).toBe(22)
+    expect(new Set(planetIds).size).toBe(32)
     expect(planetIds).not.toContain('earth')
   })
 

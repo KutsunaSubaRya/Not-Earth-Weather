@@ -1,0 +1,22 @@
+{
+  "id": "gj-1214-b",
+  "apiId": "GJ 1214 b",
+  "name": "GJ 1214 b",
+  "landmark": "蛇夫座",
+  "physics": { "avgTemp": 567, "gravity": 11.04, "orbitalPeriod": 1.5804, "distance": 47.76 },
+  "dayOffset": 35,
+  "nightOffset": -90,
+  "volatility": 15,
+  "atmosphere": [],
+  "atmosphereNote": "有厚實的霧霾，確切成分尚未確認",
+  "badges": ["🔥 極熱", "🌫️ 全球濃霧"],
+  "chanceLabel": "霧霾",
+  "conditions": [
+    { "label": "高空濃霧", "icon": "i-lucide-cloud-fog", "weight": 6, "chanceRange": [80, 100] },
+    { "label": "蒸氣雲層", "icon": "i-lucide-cloudy", "weight": 3, "chanceRange": [50, 80] },
+    { "label": "熱風", "icon": "i-lucide-wind", "weight": 2, "chanceRange": [40, 70], "tempShift": 8 }
+  ],
+  "summary": "介於地球與海王星之間的迷你海王星。濃厚的霧霾遮住了大氣深處，讓望遠鏡難以看穿。",
+  "warning": { "title": "能見度極低", "text": "霧霾籠罩整顆行星，溫度也遠高於水的沸點。" },
+  "theme": { "sky": ["#14161f", "#4a4a5c", "#a59c9c"], "glow": "#e6dcd4", "particle": "haze" }
+}

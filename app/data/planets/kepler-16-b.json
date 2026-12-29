@@ -1,0 +1,34 @@
+{
+  "id": "kepler-16-b",
+  "apiId": "Kepler-16 b",
+  "name": "Kepler-16 b",
+  "landmark": "天鵝座",
+  "physics": { "avgTemp": 205.9, "gravity": 14.54, "orbitalPeriod": 228.776, "distance": 244.9 },
+  "dayOffset": 6,
+  "nightOffset": -8,
+  "volatility": 5,
+  "atmosphere": [{ "name": "氫", "percent": 86 }, { "name": "氦", "percent": 14 }],
+  "atmosphereNote": "依氣態巨行星推估",
+  "badges": ["❄️ 嚴寒", "🌅 雙重日落"],
+  "chanceLabel": "雲量",
+  "conditions": [
+    { "label": "雙重日落", "icon": "i-lucide-sunset", "weight": 5 },
+    {
+      "label": "冰晶雲帶",
+      "icon": "i-lucide-cloudy",
+      "weight": 4,
+      "chanceRange": [40, 75],
+      "tempShift": -2
+    },
+    {
+      "label": "高空寒風",
+      "icon": "i-lucide-wind",
+      "weight": 3,
+      "chanceRange": [40, 70],
+      "tempShift": -3
+    }
+  ],
+  "summary": "同時圍繞兩顆恆星運行，天空中有兩個太陽，常被比作《星際大戰》的塔圖因。",
+  "warning": { "title": "無處降落", "text": "與土星相近的氣態巨行星，沒有可以站著看日落的地面。" },
+  "theme": { "sky": ["#141433", "#6a3d5e", "#e59a62"], "glow": "#ffd79a", "particle": "stars" }
+}

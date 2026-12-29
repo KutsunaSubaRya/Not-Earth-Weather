@@ -1,0 +1,28 @@
+{
+  "id": "wasp-39-b",
+  "apiId": "WASP-39 b",
+  "name": "WASP-39 b",
+  "landmark": "室女座",
+  "physics": { "avgTemp": 1166, "gravity": 4.26, "orbitalPeriod": 4.0553, "distance": 697.9 },
+  "dayOffset": 70,
+  "nightOffset": -210,
+  "volatility": 35,
+  "atmosphere": [{ "name": "氫", "percent": 86 }, { "name": "氦", "percent": 14 }],
+  "atmosphereNote": "依氣態巨行星推估，已測到二氧化碳與二氧化硫",
+  "badges": ["🔥 極熱", "🔭 韋伯觀測目標"],
+  "chanceLabel": "硫化物霧霾",
+  "conditions": [
+    { "label": "二氧化硫薄霧", "icon": "i-lucide-cloud-fog", "weight": 5, "chanceRange": [40, 75] },
+    { "label": "熾熱晴空", "icon": "i-lucide-sun", "weight": 4 },
+    {
+      "label": "晨昏線強風",
+      "icon": "i-lucide-wind",
+      "weight": 3,
+      "chanceRange": [50, 85],
+      "tempShift": -15
+    }
+  ],
+  "summary": "韋伯望遠鏡在這裡首次於系外行星大氣中明確測到二氧化碳。它的平均密度比軟木塞還低。",
+  "warning": { "title": "有毒高溫", "text": "大氣含有星光催化產生的二氧化硫，溫度接近 900 度。" },
+  "theme": { "sky": ["#1a1208", "#6d4a1c", "#cfa050"], "glow": "#ffe3a0", "particle": "haze" }
+}

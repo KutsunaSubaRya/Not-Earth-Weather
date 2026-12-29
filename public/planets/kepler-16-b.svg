@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <clipPath id="disc"><circle cx="200" cy="200" r="192"/></clipPath>
+    <filter id="storm" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="soft"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.006 0.025" numOctaves="4" seed="14" result="noise"/>
+      <feDisplacementMap in="soft" in2="noise" scale="18" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="dark" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.005 0.045" numOctaves="4" seed="44"/>
+      <feColorMatrix values="0 0 0 0 0.435  0 0 0 0 0.373  0 0 0 0 0.471  5 0 0 0 -2.8"/>
+    </filter>
+    <filter id="light" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.005 0.045" numOctaves="4" seed="6"/>
+      <feColorMatrix values="0 0 0 0 1.000  0 0 0 0 0.965  0 0 0 0 0.886  5 0 0 0 -2.8"/>
+    </filter>
+    <radialGradient id="shade" cx="0.32" cy="0.28" r="0.82">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.1"/>
+      <stop offset="0.3" stop-color="#000" stop-opacity="0"/>
+      <stop offset="0.62" stop-color="#000" stop-opacity="0.42"/>
+      <stop offset="0.85" stop-color="#000" stop-opacity="0.86"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.97"/>
+    </radialGradient>
+  </defs>
+  <g clip-path="url(#disc)">
+    <g transform="rotate(-20 200 200)">
+      <g filter="url(#storm)">
+        <rect x="-60" y="-20" width="520" height="53" fill="#a8968f"/>
+        <rect x="-60" y="30" width="520" height="49" fill="#c9b39c"/>
+        <rect x="-60" y="77" width="520" height="40" fill="#e4d0b0"/>
+        <rect x="-60" y="113" width="520" height="70" fill="#b9a6a4"/>
+        <rect x="-60" y="180" width="520" height="34" fill="#efe0c4"/>
+        <rect x="-60" y="212" width="520" height="55" fill="#d3bba2"/>
+        <rect x="-60" y="263" width="520" height="71" fill="#a493a0"/>
+        <rect x="-60" y="332" width="520" height="37" fill="#dcc6a8"/>
+        <rect x="-60" y="366" width="520" height="57" fill="#93848f"/>
+      </g>
+      <rect x="-60" y="-60" width="520" height="520" filter="url(#dark)" opacity="0.5"/>
+      <rect x="-60" y="-60" width="520" height="520" filter="url(#light)" opacity="0.5"/>
+    </g>
+    <circle cx="200" cy="200" r="193" fill="url(#shade)"/>
+  </g>
+</svg>

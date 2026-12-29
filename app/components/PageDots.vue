@@ -1,30 +1,37 @@
 <script setup lang="ts">
 import type { PlanetReport } from '~/composables/useSolarWeather'
 
-defineProps<{ reports: PlanetReport[], selectedId: string }>()
-const emit = defineEmits<{ select: [planetId: string] }>()
+const props = defineProps<{ reports: PlanetReport[], selectedId: string }>()
+const listElement = ref<HTMLElement>()
 
-const handleSelect = (planetId: string): void => emit('select', planetId)
+useScrollToSelected(listElement, () => props.selectedId)
 </script>
 
 <template>
   <nav
     aria-label="頁面指示"
-    class="fixed inset-x-0 bottom-0 z-20 flex justify-center border-t border-white/10 bg-black/25 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden"
+    class="fixed inset-x-0 bottom-0 z-20 border-t border-white/10 bg-black/25 px-8 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden"
   >
-    <button
-      v-for="{ planet } in reports"
-      :key="planet.id"
-      type="button"
-      tabindex="0"
-      class="grid h-11 max-w-6 min-w-0 flex-1 cursor-pointer place-items-center transition-opacity focus-visible:outline-2 focus-visible:outline-white"
-      :class="planet.id === selectedId ? 'opacity-100' : 'opacity-40'"
-      :aria-label="planet.name"
-      :aria-current="planet.id === selectedId"
-      @click="handleSelect(planet.id)"
+    <div
+      ref="listElement"
+      class="relative overflow-x-auto overscroll-x-contain [scrollbar-width:none] mask-x-from-90% [&::-webkit-scrollbar]:hidden"
     >
-      <UIcon v-if="planet.id === 'sun'" name="i-lucide-sun" class="size-3.5" />
-      <span v-else class="size-2 rounded-full bg-white" />
-    </button>
+      <div class="mx-auto flex w-max px-4">
+        <NuxtLink
+          v-for="{ planet } in reports"
+          :key="planet.id"
+          :to="`/${planet.id}`"
+          :prefetch="false"
+          replace
+          class="grid h-11 w-6 place-items-center transition-opacity focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white"
+          :class="planet.id === selectedId ? 'opacity-100' : 'opacity-40'"
+          :aria-label="planet.name"
+          :aria-current="planet.id === selectedId"
+        >
+          <UIcon v-if="planet.id === 'sun'" name="i-lucide-sun" class="size-3.5" />
+          <span v-else class="size-2 rounded-full bg-white" />
+        </NuxtLink>
+      </div>
+    </div>
   </nav>
 </template>

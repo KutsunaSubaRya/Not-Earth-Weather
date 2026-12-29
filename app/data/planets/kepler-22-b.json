@@ -1,0 +1,28 @@
+{
+  "id": "kepler-22-b",
+  "apiId": "Kepler-22 b",
+  "name": "Kepler-22 b",
+  "landmark": "天鵝座",
+  "physics": { "avgTemp": 279, "gravity": 20.24, "orbitalPeriod": 289.864, "distance": 634.8 },
+  "dayOffset": 9,
+  "nightOffset": -9,
+  "volatility": 6,
+  "atmosphere": [],
+  "atmosphereNote": "尚未確認大氣成分",
+  "badges": ["🌡️ 適居帶", "🌊 可能的海洋世界"],
+  "chanceLabel": "降雨",
+  "conditions": [
+    { "label": "海面多雲", "icon": "i-lucide-cloudy", "weight": 5, "chanceRange": [30, 55] },
+    {
+      "label": "可能降雨",
+      "icon": "i-lucide-cloud-rain",
+      "weight": 4,
+      "chanceRange": [50, 85],
+      "tempShift": -2
+    },
+    { "label": "薄霧", "icon": "i-lucide-cloud-fog", "weight": 3, "chanceRange": [20, 45] }
+  ],
+  "summary": "克卜勒太空望遠鏡在類太陽恆星的適居帶中，確認的第一顆行星。直徑約為地球的兩倍，可能被海洋覆蓋。",
+  "warning": { "title": "地表未知", "text": "可能是深海，也可能是厚重氣體，沒有人確定底下有陸地。" },
+  "theme": { "sky": ["#07182e", "#1b4f7d", "#6aa9c4"], "glow": "#cdeeff", "particle": "acid" }
+}

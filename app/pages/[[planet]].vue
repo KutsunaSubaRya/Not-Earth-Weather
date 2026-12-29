@@ -1,20 +1,25 @@
 <script setup lang="ts">
+import { planets } from '~/data/planetsFallback'
+
+definePageMeta({
+  key: 'planet',
+  validate: ({ params }) => !params.planet || planets.some(({ id }) => id === params.planet)
+})
+
 const DEFAULT_PLANET_ID = 'pluto'
 const MIN_SWIPE_DISTANCE = 55
 const SWIPE_DIRECTION_RATIO = 1.8
 
-const route = useRoute()
+const route = useRoute('planet')
 const router = useRouter()
 const { weather, reports, isLoading, loadWeather } = useSolarWeather()
 
 const isMovingForward = ref(true)
 let touchStart: { x: number, y: number } | null = null
 
-const findReportIndex = (planetId: unknown): number => reports.value.findIndex(({ planet }) => planet.id === planetId)
-
 const selectedIndex = computed(() => {
-  const requestedIndex = findReportIndex(route.query.body)
-  return requestedIndex === -1 ? findReportIndex(DEFAULT_PLANET_ID) : requestedIndex
+  const selectedId = route.params.planet || DEFAULT_PLANET_ID
+  return reports.value.findIndex(({ planet }) => planet.id === selectedId)
 })
 const selectedReport = computed(() => reports.value[selectedIndex.value]!)
 const selectedPlanet = computed(() => selectedReport.value.planet)
@@ -27,19 +32,17 @@ const pageTransition = computed(() => ({
   leaveToClass: `opacity-0 motion-reduce:translate-x-0 ${isMovingForward.value ? '-translate-x-6' : 'translate-x-6'}`
 }))
 
-useHead({
-  title: () => `${selectedPlanet.value.name} ${formatTemperature(selectedReport.value.temperature)}｜SolarWeather 太陽系天氣預報`
-})
+usePlanetSeo(selectedReport, () => !route.params.planet)
 
 const selectByIndex = async (index: number): Promise<void> => {
   const report = reports.value[index]
   if (!report || index === selectedIndex.value) return
-  isMovingForward.value = index > selectedIndex.value
-  await router.replace({ query: { body: report.planet.id } })
-  window.scrollTo({ top: 0 })
+  await router.replace(`/${report.planet.id}`)
 }
 
-const handlePlanetSelect = (planetId: string): Promise<void> => selectByIndex(findReportIndex(planetId))
+watch(selectedIndex, (index, previousIndex) => {
+  isMovingForward.value = index > previousIndex
+}, { flush: 'sync' })
 
 const handleTouchStart = ({ touches }: TouchEvent): void => {
   const touch = touches[0]
@@ -88,7 +91,7 @@ onBeforeUnmount(() => {
     <SkyBackground :planet="selectedPlanet" />
 
     <header class="sticky top-0 z-20 bg-black/15 pt-[env(safe-area-inset-top)] backdrop-blur-xl lg:fixed lg:inset-y-0 lg:left-0 lg:w-80 lg:border-r lg:border-white/10">
-      <PlanetList :reports="reports" :selected-id="selectedPlanet.id" @select="handlePlanetSelect" />
+      <PlanetList :reports="reports" :selected-id="selectedPlanet.id" />
     </header>
 
     <main
@@ -113,6 +116,6 @@ onBeforeUnmount(() => {
       </Transition>
     </main>
 
-    <PageDots :reports="reports" :selected-id="selectedPlanet.id" @select="handlePlanetSelect" />
+    <PageDots :reports="reports" :selected-id="selectedPlanet.id" />
   </div>
 </template>

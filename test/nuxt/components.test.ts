@@ -1,5 +1,5 @@
 import { mountSuspended } from '@nuxt/test-utils/runtime'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { DataFooter, DetailGrid, ForecastCard, PageDots, TemperatureBar } from '#components'
 import type { PlanetReport } from '~/composables/useSolarWeather'
 import { planets } from '~/data/planetsFallback'
@@ -69,12 +69,21 @@ describe('DetailGrid 系外行星與無大氣天體', () => {
 })
 
 describe('PageDots', () => {
-  it('標示目前星球並送出選擇事件', async () => {
+  it('標示目前星球並連到各星球網址', async () => {
     const reports = [createReport('sun'), createReport('mars')]
     const dots = await mountSuspended(PageDots, { props: { reports, selectedId: 'mars' } })
     expect(dots.find('[aria-current="true"]').attributes('aria-label')).toBe('火星')
-    await dots.find('[aria-label="太陽"]').trigger('click')
-    expect(dots.emitted('select')).toEqual([['sun']])
+    expect(dots.find('[aria-label="太陽"]').attributes('href')).toBe('/sun')
+  })
+
+  it('選取的星球改變時捲動到該指示點', async () => {
+    const scrollTo = vi.spyOn(HTMLElement.prototype, 'scrollTo').mockImplementation(() => {})
+    const reports = [createReport('sun'), createReport('mars')]
+    const dots = await mountSuspended(PageDots, { props: { reports, selectedId: 'mars' } })
+    expect(scrollTo).toHaveBeenLastCalledWith(expect.objectContaining({ behavior: 'instant' }))
+    await dots.setProps({ selectedId: 'sun' })
+    expect(scrollTo).toHaveBeenLastCalledWith(expect.objectContaining({ behavior: 'smooth' }))
+    scrollTo.mockRestore()
   })
 })
 

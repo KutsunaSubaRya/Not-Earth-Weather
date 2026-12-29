@@ -1,0 +1,28 @@
+{
+  "id": "hd-209458-b",
+  "apiId": "HD 209458 b",
+  "name": "HD 209458 b",
+  "landmark": "飛馬座",
+  "physics": { "avgTemp": 1459, "gravity": 9.37, "orbitalPeriod": 3.5247, "distance": 157.54 },
+  "dayOffset": 110,
+  "nightOffset": -330,
+  "volatility": 45,
+  "atmosphere": [{ "name": "氫", "percent": 86 }, { "name": "氦", "percent": 14 }],
+  "atmosphereNote": "依氣態巨行星推估，已測到鈉與水氣",
+  "badges": ["🔥 極熱", "☄️ 大氣逃逸"],
+  "chanceLabel": "大氣逃逸",
+  "conditions": [
+    { "label": "氫氣外流", "icon": "i-lucide-wind", "weight": 5, "chanceRange": [70, 100] },
+    { "label": "鈉蒸氣晴空", "icon": "i-lucide-sun", "weight": 4 },
+    {
+      "label": "高空風暴",
+      "icon": "i-lucide-tornado",
+      "weight": 3,
+      "chanceRange": [50, 85],
+      "tempShift": -20
+    }
+  ],
+  "summary": "暱稱「歐西里斯」。它是第一顆被觀測到凌日的系外行星，大氣正不斷流失到太空。",
+  "warning": { "title": "大氣流失", "text": "恆星的高溫把外層氣體吹散，在行星周圍形成延展的氫氣。" },
+  "theme": { "sky": ["#120d2a", "#4a2f6e", "#b0719c"], "glow": "#f2c2e4", "particle": "embers" }
+}

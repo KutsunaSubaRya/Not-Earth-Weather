@@ -1,0 +1,28 @@
+{
+  "id": "51-pegasi-b",
+  "apiId": "51 Peg b",
+  "name": "51 Pegasi b",
+  "landmark": "飛馬座",
+  "physics": { "avgTemp": 1328.93, "gravity": 9.56, "orbitalPeriod": 4.2308, "distance": 50.43 },
+  "dayOffset": 90,
+  "nightOffset": -260,
+  "volatility": 40,
+  "atmosphere": [{ "name": "氫", "percent": 86 }, { "name": "氦", "percent": 14 }],
+  "atmosphereNote": "依氣態巨行星推估",
+  "badges": ["🔥 極熱", "🏅 諾貝爾獎"],
+  "chanceLabel": "矽酸鹽雲",
+  "conditions": [
+    { "label": "熾熱晴空", "icon": "i-lucide-sun", "weight": 5 },
+    {
+      "label": "矽酸鹽雲",
+      "icon": "i-lucide-cloudy",
+      "weight": 4,
+      "chanceRange": [40, 75],
+      "tempShift": -15
+    },
+    { "label": "高速噴流", "icon": "i-lucide-wind", "weight": 3, "chanceRange": [60, 90] }
+  ],
+  "summary": "1995 年發現，是第一顆確認圍繞類太陽恆星的系外行星，發現者於 2019 年獲頒諾貝爾物理學獎。",
+  "warning": { "title": "緊鄰恆星", "text": "與恆星的距離只有日地距離的二十分之一左右。" },
+  "theme": { "sky": ["#1d0f14", "#6a3236", "#d08a62"], "glow": "#ffd0a0", "particle": "storm" }
+}

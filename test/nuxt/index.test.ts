@@ -1,7 +1,7 @@
 import { mountSuspended, registerEndpoint } from '@nuxt/test-utils/runtime'
 import { flushPromises, type VueWrapper } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import IndexPage from '~/pages/index.vue'
+import IndexPage from '~/pages/[[planet]].vue'
 import { createWeather } from '../fixtures/weather'
 
 let page: VueWrapper
@@ -27,7 +27,7 @@ beforeEach(async () => {
   localStorage.clear()
   clearNuxtState()
   vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
-  page = await mountSuspended(IndexPage, { route: '/?body=mars' })
+  page = await mountSuspended(IndexPage, { route: '/mars' })
   await flushPromises()
 })
 afterEach(() => {
@@ -41,17 +41,22 @@ describe('首頁', () => {
     expect(page.find('h1').text()).toBe('火星')
   })
 
-  it('網址中的星球不存在時顯示冥王星', async () => {
-    await useRouter().replace('/?body=earth')
-    await flushPromises()
+  it('首頁預設顯示冥王星', async () => {
+    await useRouter().replace('/')
     await expectSelected('冥王星')
   })
 
-  it('點選星球後更新網址', async () => {
-    await page.find('nav[aria-label="選擇星球"] button[aria-label^="土星"]').trigger('click')
-    await flushPromises()
+  it('舊版網址轉往新的星球網址', async () => {
+    await useRouter().replace('/?body=sun')
+    await expectSelected('太陽')
+    expect(useRouter().currentRoute.value.fullPath).toBe('/sun')
+  })
+
+  it('星球列表連到各自的網址', async () => {
+    const saturnLink = page.find('nav[aria-label="選擇星球"] a[aria-label^="土星"]')
+    expect(saturnLink.attributes('href')).toBe('/saturn')
+    await useRouter().replace('/saturn')
     await expectSelected('土星')
-    expect(useRouter().currentRoute.value.query.body).toBe('saturn')
   })
 
   it('左右方向鍵切換星球，忽略組合鍵', async () => {
@@ -77,19 +82,19 @@ describe('首頁', () => {
 
   it('系外行星標示距離，太陽系天體則否', async () => {
     const [solarSystem, exoplanets] = page.findAll('nav[aria-label="選擇星球"] [role="group"]')
-    expect(solarSystem!.findAll('button')).toHaveLength(16)
+    expect(solarSystem!.findAll('a')).toHaveLength(16)
     expect(solarSystem!.text()).not.toContain('光年外')
-    expect(exoplanets!.findAll('button').every(button => button.text().includes('光年外'))).toBe(true)
+    expect(exoplanets!.findAll('a').every(link => link.text().includes('光年外'))).toBe(true)
 
     expect(page.find('article').text()).not.toContain('光年外')
-    await exoplanets!.find('button[aria-label^="WASP-76 b"]').trigger('click')
+    await useRouter().replace('/wasp-76-b')
     await expectSelected('WASP-76 b')
     await vi.waitFor(() => expect(page.find('article').text()).toContain('634 光年外'))
     expect(page.find('article').text()).toContain('平衡溫度')
   })
 
   it('停在第一顆星球時不會再往前', async () => {
-    await useRouter().replace('/?body=sun')
+    await useRouter().replace('/sun')
     await expectSelected('太陽')
     const replaceRoute = vi.spyOn(useRouter(), 'replace')
     await swipe(120)

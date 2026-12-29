@@ -1,0 +1,34 @@
+{
+  "id": "wasp-12-b",
+  "apiId": "WASP-12 b",
+  "name": "WASP-12 b",
+  "landmark": "御夫座",
+  "physics": { "avgTemp": 2601, "gravity": 9.44, "orbitalPeriod": 1.0914, "distance": 1393.5 },
+  "dayOffset": 420,
+  "nightOffset": -900,
+  "volatility": 70,
+  "atmosphere": [{ "name": "氫", "percent": 86 }, { "name": "氦", "percent": 14 }],
+  "atmosphereNote": "依氣態巨行星推估",
+  "badges": ["🔥 極熱", "🌑 近乎全黑"],
+  "chanceLabel": "物質流失",
+  "conditions": [
+    {
+      "label": "物質流向恆星",
+      "icon": "i-lucide-orbit",
+      "weight": 5,
+      "chanceRange": [70, 100],
+      "tempShift": 30
+    },
+    { "label": "無雲烈焰", "icon": "i-lucide-flame", "weight": 4 },
+    {
+      "label": "晨昏線狂風",
+      "icon": "i-lucide-wind",
+      "weight": 3,
+      "chanceRange": [60, 90],
+      "tempShift": -30
+    }
+  ],
+  "summary": "表面比柏油還黑，幾乎不反射光線。它正被母恆星拉扯撕裂，預計數百萬年後會被吞噬。",
+  "warning": { "title": "行星解體中", "text": "恆星的引力把它拉成蛋形，外層氣體持續流向恆星。" },
+  "theme": { "sky": ["#0a0608", "#3d1512", "#b0431c"], "glow": "#ff8a4a", "particle": "embers" }
+}

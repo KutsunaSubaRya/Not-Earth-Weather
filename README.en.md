@@ -6,7 +6,7 @@
 
 [繁體中文](README.md) | **English**
 
-A weather site inspired by the iOS Weather app, covering 16 solar system worlds and 6 exoplanets, from the Sun and Pluto to KELT-9 b, 667 light-years away. Everywhere but Earth.
+A weather site inspired by the iOS Weather app, covering 16 solar system worlds and 16 exoplanets, from the Sun and Pluto to Kepler-452 b, 1,799 light-years away. Everywhere but Earth.
 
 [![CI/CD](https://img.shields.io/github/actions/workflow/status/KutsunaSubaRya/Not-Earth-Weather/cd.yaml?branch=main&style=flat-square&label=CI%2FCD)](https://github.com/KutsunaSubaRya/Not-Earth-Weather/actions/workflows/cd.yaml)
 [![Test coverage](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FKutsunaSubaRya%2FNot-Earth-Weather%2Fbadges%2Fcoverage-summary.json&query=%24.total.lines.pct&suffix=%25&style=flat-square&label=coverage&color=2ea44f)](https://github.com/KutsunaSubaRya/Not-Earth-Weather/actions/workflows/cd.yaml)
@@ -14,7 +14,7 @@ A weather site inspired by the iOS Weather app, covering 16 solar system worlds 
 [![Last commit](https://img.shields.io/github/last-commit/KutsunaSubaRya/Not-Earth-Weather?style=flat-square)](https://github.com/KutsunaSubaRya/Not-Earth-Weather/commits/main)
 [![License](https://img.shields.io/github/license/KutsunaSubaRya/Not-Earth-Weather?style=flat-square)](LICENSE)
 
-[Worlds](#worlds) · [Run with Docker](#run-with-docker) · [Local development](#local-development) · [Daily data updates](#daily-data-updates)
+[**Live site**](https://alien-weather.subarya.me) · [Worlds](#worlds) · [Run with Docker](#run-with-docker) · [Local development](#local-development) · [Daily data updates](#daily-data-updates)
 
 <p><img src="docs/images/desktop.webp" alt="Desktop view: the forecast for Saturn"></p>
 <p><img src="docs/images/mobile.webp" alt="Mobile view: the Sun, Haumea, HD 189733 b and Pluto"></p>
@@ -54,12 +54,24 @@ A weather site inspired by the iOS Weather app, covering 16 solar system worlds 
 
 <table align="center">
   <tr>
-    <td align="center" width="140"><img src="public/planets/trappist-1-e.svg" width="72" height="72" alt=""><br><b>TRAPPIST-1 e</b><br>−23°C<br><sub>41 light-years</sub></td>
-    <td align="center" width="140"><img src="public/planets/55-cancri-e.svg" width="72" height="72" alt=""><br><b>55 Cancri e</b><br>1685°C<br><sub>41 light-years</sub></td>
-    <td align="center" width="140"><img src="public/planets/hd-189733-b.svg" width="72" height="72" alt=""><br><b>HD 189733 b</b><br>936°C<br><sub>64 light-years</sub></td>
-    <td align="center" width="140"><img src="public/planets/k2-18-b.svg" width="72" height="72" alt=""><br><b>K2-18 b</b><br>11°C<br><sub>124 light-years</sub></td>
-    <td align="center" width="140"><img src="public/planets/wasp-76-b.svg" width="72" height="72" alt=""><br><b>WASP-76 b</b><br>1955°C<br><sub>634 light-years</sub></td>
-    <td align="center" width="140"><img src="public/planets/kelt-9-b.svg" width="72" height="72" alt=""><br><b>KELT-9 b</b><br>3648°C<br><sub>667 light-years</sub></td>
+    <td align="center" width="105"><img src="public/planets/proxima-centauri-b.svg" width="72" height="72" alt=""><br><b>Proxima Centauri b</b><br>−55°C<br><sub>4.2 light-years</sub></td>
+    <td align="center" width="105"><img src="public/planets/trappist-1-e.svg" width="72" height="72" alt=""><br><b>TRAPPIST-1 e</b><br>−23°C<br><sub>41 light-years</sub></td>
+    <td align="center" width="105"><img src="public/planets/55-cancri-e.svg" width="72" height="72" alt=""><br><b>55 Cancri e</b><br>1685°C<br><sub>41 light-years</sub></td>
+    <td align="center" width="105"><img src="public/planets/gj-1214-b.svg" width="72" height="72" alt=""><br><b>GJ 1214 b</b><br>294°C<br><sub>48 light-years</sub></td>
+    <td align="center" width="105"><img src="public/planets/51-pegasi-b.svg" width="72" height="72" alt=""><br><b>51 Pegasi b</b><br>1056°C<br><sub>50 light-years</sub></td>
+    <td align="center" width="105"><img src="public/planets/hd-189733-b.svg" width="72" height="72" alt=""><br><b>HD 189733 b</b><br>936°C<br><sub>64 light-years</sub></td>
+    <td align="center" width="105"><img src="public/planets/k2-18-b.svg" width="72" height="72" alt=""><br><b>K2-18 b</b><br>11°C<br><sub>124 light-years</sub></td>
+    <td align="center" width="105"><img src="public/planets/hd-209458-b.svg" width="72" height="72" alt=""><br><b>HD 209458 b</b><br>1186°C<br><sub>158 light-years</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="105"><img src="public/planets/kepler-16-b.svg" width="72" height="72" alt=""><br><b>Kepler-16 b</b><br>−67°C<br><sub>245 light-years</sub></td>
+    <td align="center" width="105"><img src="public/planets/kepler-186-f.svg" width="72" height="72" alt=""><br><b>Kepler-186 f</b><br>−96°C<br><sub>579 light-years</sub></td>
+    <td align="center" width="105"><img src="public/planets/wasp-76-b.svg" width="72" height="72" alt=""><br><b>WASP-76 b</b><br>1955°C<br><sub>634 light-years</sub></td>
+    <td align="center" width="105"><img src="public/planets/kepler-22-b.svg" width="72" height="72" alt=""><br><b>Kepler-22 b</b><br>6°C<br><sub>635 light-years</sub></td>
+    <td align="center" width="105"><img src="public/planets/kelt-9-b.svg" width="72" height="72" alt=""><br><b>KELT-9 b</b><br>3648°C<br><sub>667 light-years</sub></td>
+    <td align="center" width="105"><img src="public/planets/wasp-39-b.svg" width="72" height="72" alt=""><br><b>WASP-39 b</b><br>893°C<br><sub>698 light-years</sub></td>
+    <td align="center" width="105"><img src="public/planets/wasp-12-b.svg" width="72" height="72" alt=""><br><b>WASP-12 b</b><br>2328°C<br><sub>1,394 light-years</sub></td>
+    <td align="center" width="105"><img src="public/planets/kepler-452-b.svg" width="72" height="72" alt=""><br><b>Kepler-452 b</b><br>−8°C<br><sub>1,800 light-years</sub></td>
   </tr>
 </table>
 
